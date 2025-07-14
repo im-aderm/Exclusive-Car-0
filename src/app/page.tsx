@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-16 sm:gap-24">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative h-[80vh] w-full overflow-hidden">
+      <section ref={heroRef} className="relative h-screen w-full overflow-hidden">
         <motion.div
           className="absolute inset-0 z-0"
           style={{ y: backgroundY }}
@@ -50,38 +50,33 @@ export default function Home() {
             className="object-cover saturate-150"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         </motion.div>
-        <motion.div
-          style={{ y: textY }}
-          className="relative z-10 flex flex-col items-center justify-center h-full text-center p-4"
-        >
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-            Drive Your Next Adventure
-          </h1>
-          <p className="mt-6 text-lg max-w-2xl text-muted-foreground">
-            Experience the freedom of the open road with our premium selection of rental cars. Seamless booking, exceptional service.
-          </p>
-          <div className="mt-10 flex gap-4">
-            <Button asChild size="lg">
-              <Link href="#car-filters">
-                Browse Cars <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/about">Learn More</Link>
-            </Button>
-          </div>
-        </motion.div>
+        
+        <div className="relative z-10 flex flex-col items-center justify-center h-full p-4">
+            <motion.div
+            style={{ y: textY }}
+            className="flex flex-col items-center text-center"
+            >
+                <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                    Drive Your Next Adventure
+                </h1>
+                <p className="mt-6 text-lg max-w-2xl text-muted-foreground">
+                    Experience the freedom of the open road with our premium selection of rental cars. Seamless booking, exceptional service.
+                </p>
+            </motion.div>
+
+            <div className="absolute bottom-10 w-full max-w-5xl px-4">
+                <CarFilters />
+            </div>
+        </div>
       </section>
 
-      <div id="car-filters" className="container -mt-48 relative z-20">
-        <CarFilters />
-      </div>
 
       <div className="container space-y-16 sm:space-y-24">
         {/* Featured Cars Section */}
         <motion.section
+          id="car-filters"
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
