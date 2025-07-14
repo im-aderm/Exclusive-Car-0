@@ -30,9 +30,9 @@ export default function Home() {
   ];
 
   return (
-    <div className="flex flex-col gap-16 sm:gap-24">
+    <div className="flex flex-col gap-16 sm:gap-24 -mt-8">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative h-[80vh] w-full -mt-16 sm:-mt-24 lg:-mt-32 overflow-hidden">
+      <section ref={heroRef} className="relative h-[80vh] w-full -mx-4 sm:-mx-6 lg:-mx-8 overflow-hidden">
         <motion.div
           className="absolute inset-0 z-0"
           style={{ y: backgroundY }}
