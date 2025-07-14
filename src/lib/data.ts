@@ -11,6 +11,7 @@ export const cars: Car[] = [
     features: ['Autopilot', 'Premium Sound', 'All-Wheel Drive'],
     seats: 5,
     fuelType: 'Electric',
+    isAvailable: true,
   },
   {
     id: '2',
@@ -22,6 +23,7 @@ export const cars: Car[] = [
     features: ['V8 Engine', 'Leather Seats', 'Bluetooth'],
     seats: 4,
     fuelType: 'Gasoline',
+    isAvailable: true,
   },
   {
     id: '3',
@@ -33,6 +35,7 @@ export const cars: Car[] = [
     features: ['4x4', 'Removable Top', 'Towing Package'],
     seats: 5,
     fuelType: 'Gasoline',
+    isAvailable: true,
   },
   {
     id: '4',
@@ -44,6 +47,7 @@ export const cars: Car[] = [
     features: ['Fuel Efficient', 'Apple CarPlay', 'Sunroof'],
     seats: 5,
     fuelType: 'Gasoline',
+    isAvailable: true,
   },
   {
     id: '5',
@@ -55,6 +59,7 @@ export const cars: Car[] = [
     features: ['Towing Capacity', 'Large Bed', 'Crew Cab'],
     seats: 6,
     fuelType: 'Gasoline',
+    isAvailable: true,
   },
   {
     id: '6',
@@ -66,6 +71,7 @@ export const cars: Car[] = [
     features: ['Turbocharged', 'Sport Chrono Package', 'Bose Sound'],
     seats: 4,
     fuelType: 'Gasoline',
+    isAvailable: true,
   },
   {
     id: '7',
@@ -77,6 +83,7 @@ export const cars: Car[] = [
     features: ['Hybrid', 'All-Wheel Drive', 'Sunroof'],
     seats: 5,
     fuelType: 'Gasoline',
+    isAvailable: true,
   },
   {
     id: '8',
@@ -88,26 +95,35 @@ export const cars: Car[] = [
     features: ['Electric', 'Gear Tunnel', 'Quad-Motor'],
     seats: 5,
     fuelType: 'Electric',
+    isAvailable: true,
   },
 ];
 
 export const bookings: Booking[] = [
   {
     id: 'b1',
-    car: cars[1],
-    user: { name: 'John Doe', email: 'john.doe@example.com' },
+    carId: '2',
+    userId: 'u1',
     startDate: new Date('2024-08-01'),
     endDate: new Date('2024-08-05'),
     totalPrice: 480,
     status: 'Confirmed',
+    createdAt: new Date('2024-07-20'),
+    // Denormalized data for easy access
+    car: cars[1], 
+    user: { name: 'John Doe', email: 'john.doe@example.com' },
   },
   {
     id: 'b2',
-    car: cars[2],
-    user: { name: 'Jane Smith', email: 'jane.smith@example.com' },
+    carId: '3',
+    userId: 'u2',
     startDate: new Date('2024-08-10'),
     endDate: new Date('2024-08-15'),
     totalPrice: 550,
     status: 'Completed',
+    createdAt: new Date('2024-07-25'),
+    // Denormalized data for easy access
+    car: cars[2],
+    user: { name: 'Jane Smith', email: 'jane.smith@example.com' },
   },
 ];

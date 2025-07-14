@@ -21,6 +21,12 @@ export function BookingDetails({ booking }: { booking: Booking }) {
     });
   };
 
+  if (!booking.car || !booking.user) {
+    // This can happen if the denormalized data isn't loaded yet.
+    // You could show a loading skeleton here.
+    return <div>Loading booking details...</div>;
+  }
+
   const statusConfig = {
     Confirmed: {
       label: "Confirmed",

@@ -8,17 +8,32 @@ export interface Car {
   features: string[];
   seats: number;
   fuelType: 'Gasoline' | 'Diesel' | 'Electric';
+  isAvailable?: boolean;
+}
+
+export interface User {
+  uid: string;
+  name: string;
+  email: string;
+  role: 'user' | 'driver' | 'admin';
+  createdAt: Date;
 }
 
 export interface Booking {
   id: string;
-  car: Car;
-  user: {
-    name: string;
-    email: string;
-  };
+  userId: string;
+  carId: string;
   startDate: Date;
   endDate: Date;
   totalPrice: number;
   status: 'Confirmed' | 'Pending' | 'Completed' | 'Cancelled';
+  createdAt: Date;
+
+  // For convenience, we can still hold the denormalized data
+  // for easier display in the UI without extra lookups.
+  car?: Car;
+  user?: {
+    name: string;
+    email: string;
+  };
 }

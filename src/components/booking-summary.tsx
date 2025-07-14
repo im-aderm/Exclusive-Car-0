@@ -21,6 +21,12 @@ export function BookingSummary({ booking }: { booking: Booking }) {
     });
   };
 
+  if (!booking.car || !booking.user) {
+    // This can happen if the denormalized data isn't loaded yet.
+    // You could show a loading skeleton here.
+    return <div>Loading booking...</div>;
+  }
+
   const statusColors = {
     Confirmed: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
     Completed: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
