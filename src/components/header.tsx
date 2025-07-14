@@ -109,7 +109,7 @@ export function Header() {
                     <span className="sr-only">Booking Cart</span>
                 </Link>
               </Button>
-              {user && (
+              {user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -130,6 +130,10 @@ export function Header() {
                     <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+              ) : (
+                <Button asChild>
+                    <Link href="/login">Login</Link>
+                </Button>
               )}
             </div>
 
