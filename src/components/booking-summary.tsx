@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Booking } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { Calendar, Car, Clock, Mail, Tag, User, Wallet } from "lucide-react";
+import { Calendar, Car, Clock, Mail, Tag, User, Wallet, Eye } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -77,10 +78,18 @@ export function BookingSummary({ booking }: { booking: Booking }) {
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex justify-end gap-2">
-        {booking.status === 'Confirmed' && <Button variant="outline">Modify Booking</Button>}
-        {booking.status === 'Confirmed' && <Button onClick={handlePayment}>Pay Now</Button>}
-        {booking.status === 'Completed' && <Button variant="secondary">Leave a Review</Button>}
+      <CardFooter className="flex justify-between items-center">
+        <Button variant="ghost" asChild>
+          <Link href={`/bookings/${booking.id}`}>
+            <Eye className="mr-2 h-4 w-4" />
+            View Details
+          </Link>
+        </Button>
+        <div className="flex gap-2">
+          {booking.status === 'Confirmed' && <Button variant="outline">Modify Booking</Button>}
+          {booking.status === 'Confirmed' && <Button onClick={handlePayment}>Pay Now</Button>}
+          {booking.status === 'Completed' && <Button variant="secondary">Leave a Review</Button>}
+        </div>
       </CardFooter>
     </Card>
   )

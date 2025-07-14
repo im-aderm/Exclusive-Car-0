@@ -1,0 +1,147 @@
+"use client";
+
+import Image from "next/image";
+import { Booking } from "@/lib/types";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "./ui/card";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Calendar, Car, Clock, Mail, Tag, User, Wallet, Phone, MessageSquare, AlertCircle } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
+import { Separator } from "./ui/separator";
+
+export function BookingDetails({ booking }: { booking: Booking }) {
+  const { toast } = useToast();
+
+  const handlePayment = () => {
+    toast({
+      title: "Payment Successful",
+      description: "Your payment has been processed.",
+    });
+  };
+
+  const statusConfig = {
+    Confirmed: {
+      label: "Confirmed",
+      color: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300",
+      description: "Your booking is confirmed. We look forward to seeing you.",
+    },
+    Completed: {
+      label: "Completed",
+      color: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300",
+      description: "This trip has been completed. We hope you had a great time!",
+    },
+    Pending: {
+      label: "Pending",
+      color: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300",
+      description: "Your booking is pending confirmation. We'll notify you soon.",
+    },
+    Cancelled: {
+      label: "Cancelled",
+      color: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300",
+      description: "This booking has been cancelled.",
+    },
+  };
+
+  const currentStatus = statusConfig[booking.status];
+
+  return (
+    <div className="grid md:grid-cols-3 gap-8">
+      <div className="md:col-span-2">
+        <Card>
+          <CardHeader>
+            <div className="flex justify-between items-start">
+              <div>
+                <CardTitle className="text-2xl">{booking.car.name}</CardTitle>
+                <CardDescription>{booking.car.type}</CardDescription>
+              </div>
+              <Badge className={cn("text-sm", currentStatus.color)}>
+                {currentStatus.label}
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="relative w-full h-64 rounded-lg overflow-hidden mb-6">
+              <Image src={booking.car.images[0]} alt={booking.car.name} fill className="object-cover" data-ai-hint={`${booking.car.type.toLowerCase()} car`} />
+            </div>
+            
+            <p className="text-muted-foreground mb-6">{currentStatus.description}</p>
+
+            <div className="grid gap-6">
+              <div>
+                <h3 className="font-semibold text-lg mb-2">Trip Information</h3>
+                <div className="grid sm:grid-cols-2 gap-4 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-muted-foreground" />
+                    <span>{format(booking.startDate, "MMM dd, yyyy")} - {format(booking.endDate, "MMM dd, yyyy")}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-muted-foreground" />
+                    <span>
+                      {Math.round((booking.endDate.getTime() - booking.startDate.getTime()) / (1000 * 3600 * 24))} Days
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <Separator />
+              <div>
+                <h3 className="font-semibold text-lg mb-2">Renter Details</h3>
+                <div className="grid sm:grid-cols-2 gap-4 text-sm">
+                  <div className="flex items-center gap-2">
+                    <User className="w-4 h-4 text-muted-foreground" />
+                    <span>{booking.user.name}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Mail className="w-4 h-4 text-muted-foreground" />
+                    <span>{booking.user.email}</span>
+                  </div>
+                   <div className="flex items-center gap-2">
+                    <Tag className="w-4 h-4 text-muted-foreground" />
+                    <span>Booking ID: {booking.id}</span>
+                  </div>
+                </div>
+              </div>
+               <Separator />
+               <div>
+                <h3 className="font-semibold text-lg mb-2">Payment Summary</h3>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Base price ({Math.round((booking.endDate.getTime() - booking.startDate.getTime()) / (1000 * 3600 * 24))} days)</span>
+                    <span>${booking.totalPrice.toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between text-muted-foreground">
+                    <span>Taxes & Fees</span>
+                    <span>Included</span>
+                  </div>
+                  <Separator className="my-2" />
+                  <div className="flex justify-between font-bold text-base">
+                    <span>Total</span>
+                    <span>${booking.totalPrice.toFixed(2)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+          <CardFooter className="flex justify-end gap-2">
+            {booking.status === 'Confirmed' && <Button variant="outline">Modify Booking</Button>}
+            {booking.status === 'Confirmed' && <Button onClick={handlePayment}>Pay Now</Button>}
+            {booking.status === 'Completed' && <Button variant="secondary">Leave a Review</Button>}
+          </CardFooter>
+        </Card>
+      </div>
+      <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Need Help?</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+             <Button variant="outline" className="w-full justify-start"><Phone className="mr-2"/>Call Support</Button>
+             <Button variant="outline" className="w-full justify-start"><MessageSquare className="mr-2"/>Chat with us</Button>
+             <Button variant="outline" className="w-full justify-start"><AlertCircle className="mr-2"/>Report an issue</Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  )
+}
