@@ -23,10 +23,11 @@ export interface Booking {
   id: string;
   userId: string;
   carId: string;
+  driverId?: string;
   startDate: Date;
   endDate: Date;
   totalPrice: number;
-  status: 'Confirmed' | 'Pending' | 'Completed' | 'Cancelled';
+  status: 'Confirmed' | 'Pending' | 'Completed' | 'Cancelled' | 'In Progress';
   createdAt: Date;
 
   // For convenience, we can still hold the denormalized data

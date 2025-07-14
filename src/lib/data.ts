@@ -1,4 +1,4 @@
-import { Car, Booking } from './types';
+import { Car, Booking, User } from './types';
 
 export const cars: Car[] = [
   {
@@ -99,9 +99,10 @@ export const cars: Car[] = [
   },
 ];
 
-const mockUsers = [
-  { uid: 'u1', name: 'John Doe', email: 'john.doe@example.com', role: 'user' as const, createdAt: new Date() },
-  { uid: 'u2', name: 'Jane Smith', email: 'jane.smith@example.com', role: 'user' as const, createdAt: new Date() }
+const mockUsers: User[] = [
+  { uid: 'u1', name: 'John Doe', email: 'john.doe@example.com', role: 'user', createdAt: new Date() },
+  { uid: 'u2', name: 'Jane Smith', email: 'jane.smith@example.com', role: 'user', createdAt: new Date() },
+  { uid: 'd1', name: 'Mike Johnson', email: 'mike.johnson@example.com', role: 'driver', createdAt: new Date() },
 ];
 
 export const bookings: Booking[] = [
@@ -109,6 +110,7 @@ export const bookings: Booking[] = [
     id: 'b1',
     carId: '2',
     userId: 'u1',
+    driverId: 'd1',
     startDate: new Date('2024-08-01'),
     endDate: new Date('2024-08-05'),
     totalPrice: 480,
@@ -121,6 +123,7 @@ export const bookings: Booking[] = [
     id: 'b2',
     carId: '3',
     userId: 'u2',
+    driverId: 'd1',
     startDate: new Date('2024-08-10'),
     endDate: new Date('2024-08-15'),
     totalPrice: 550,
@@ -128,5 +131,18 @@ export const bookings: Booking[] = [
     createdAt: new Date('2024-07-25'),
     car: cars.find(c => c.id === '3'),
     user: { name: mockUsers[1].name, email: mockUsers[1].email },
+  },
+  {
+    id: 'b3',
+    carId: '1',
+    userId: 'u1',
+    startDate: new Date(),
+    endDate: new Date(new Date().setDate(new Date().getDate() + 3)),
+    totalPrice: 450,
+    status: 'In Progress',
+    driverId: 'd1',
+    createdAt: new Date(),
+    car: cars.find(c => c.id === '1'),
+    user: { name: mockUsers[0].name, email: mockUsers[0].email },
   },
 ];

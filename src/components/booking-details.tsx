@@ -33,6 +33,11 @@ export function BookingDetails({ booking }: { booking: Booking }) {
       color: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300",
       description: "Your booking is confirmed. We look forward to seeing you.",
     },
+    'In Progress': {
+      label: "In Progress",
+      color: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300",
+      description: "Your trip is currently in progress. Enjoy the ride!",
+    },
     Completed: {
       label: "Completed",
       color: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300",

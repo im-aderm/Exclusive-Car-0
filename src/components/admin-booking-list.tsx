@@ -18,8 +18,9 @@ import { cn } from "@/lib/utils";
 
 export function AdminBookingList() {
     
-  const statusColors = {
+  const statusColors: { [key: string]: string } = {
     Confirmed: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
+    'In Progress': 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
     Completed: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
     Pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
     Cancelled: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
@@ -52,7 +53,7 @@ export function AdminBookingList() {
                 <TableCell>{`${format(booking.startDate, "MMM d")} - ${format(booking.endDate, "MMM d, yyyy")}`}</TableCell>
                 <TableCell>
                   <Select defaultValue={booking.status}>
-                    <SelectTrigger className="w-32 h-8">
+                    <SelectTrigger className="w-36 h-8">
                       <SelectValue>
                         <Badge className={cn("text-xs", statusColors[booking.status])}>
                            {booking.status}
@@ -62,6 +63,7 @@ export function AdminBookingList() {
                     <SelectContent>
                       <SelectItem value="Pending">Pending</SelectItem>
                       <SelectItem value="Confirmed">Confirmed</SelectItem>
+                      <SelectItem value="In Progress">In Progress</SelectItem>
                       <SelectItem value="Completed">Completed</SelectItem>
                       <SelectItem value="Cancelled">Cancelled</SelectItem>
                     </SelectContent>

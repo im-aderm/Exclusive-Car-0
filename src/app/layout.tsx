@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Link from 'next/link';
-import { Bot, Car, FileLock, Home, ListOrdered, User } from 'lucide-react';
+import { Bot, Car, FileLock, Home, ListOrdered, User, Shield } from 'lucide-react';
 import { SidebarProvider, Sidebar, SidebarInset, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import { Toaster } from "@/components/ui/toaster"
 import { Header } from '@/components/header';
@@ -61,6 +61,14 @@ export default function RootLayout({
                     <Link href="/profile">
                       <User />
                       <span>Profile</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Driver Dashboard">
+                    <Link href="/driver">
+                      <Shield />
+                      <span>Driver</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
