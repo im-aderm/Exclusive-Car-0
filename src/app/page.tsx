@@ -50,7 +50,7 @@ export default function Home() {
             className="object-cover saturate-150"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </motion.div>
         <motion.div
           style={{ y: textY }}
