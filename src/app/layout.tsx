@@ -6,6 +6,7 @@ import { SidebarProvider, Sidebar, SidebarInset, SidebarHeader, SidebarContent, 
 import { Toaster } from "@/components/ui/toaster"
 import { Header } from '@/components/header';
 import { Logo } from '@/components/logo';
+import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
   title: 'AutoPilot',
@@ -85,9 +86,10 @@ export default function RootLayout({
           </Sidebar>
           <SidebarInset>
             <Header />
-            <main className="p-4 sm:p-6 lg:p-8">
+            <main>
               {children}
             </main>
+            <Footer />
           </SidebarInset>
         </SidebarProvider>
         <Toaster />

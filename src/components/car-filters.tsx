@@ -17,7 +17,7 @@ export function CarFilters() {
   });
 
   return (
-    <div className="p-4 bg-card rounded-lg border shadow-sm">
+    <div className="p-4 bg-glass rounded-lg border shadow-lg backdrop-blur-sm">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
         
         <div className="flex items-center gap-2">
