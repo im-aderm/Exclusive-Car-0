@@ -1,3 +1,4 @@
+
 import { Car, Facebook, Twitter, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import { Logo } from './logo';
@@ -16,17 +17,17 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><Link href="/" className="text-muted-foreground hover:text-primary">Home</Link></li>
-              <li><Link href="/#car-filters" className="text-muted-foreground hover:text-primary">Cars</Link></li>
-              <li><Link href="/about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
-              <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
+              <li><Link href="/" className="text-muted-foreground hover:text-primary hover:underline">Home</Link></li>
+              <li><Link href="/#car-filters" className="text-muted-foreground hover:text-primary hover:underline">Cars</Link></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary hover:underline">About Us</Link></li>
+              <li><Link href="/contact" className="text-muted-foreground hover:text-primary hover:underline">Contact</Link></li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold mb-4">Legal</h4>
             <ul className="space-y-2">
-              <li><Link href="/terms" className="text-muted-foreground hover:text-primary">Terms of Service</Link></li>
-              <li><Link href="/privacy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="text-muted-foreground hover:text-primary hover:underline">Terms of Service</Link></li>
+              <li><Link href="/privacy" className="text-muted-foreground hover:text-primary hover:underline">Privacy Policy</Link></li>
             </ul>
           </div>
           <div>
