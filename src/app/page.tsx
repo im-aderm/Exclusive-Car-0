@@ -98,6 +98,11 @@ export default function Home() {
             <CarouselPrevious className="hidden sm:flex" />
             <CarouselNext className="hidden sm:flex" />
           </Carousel>
+          <div className="text-center mt-8">
+            <Button asChild>
+                <Link href="/#car-filters">View All Cars</Link>
+            </Button>
+          </div>
         </section>
 
         {/* How It Works Section */}

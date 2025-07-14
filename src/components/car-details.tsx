@@ -65,7 +65,7 @@ export function CarDetails({ car }: { car: Car }) {
     router.push(`/bookings/${newBookingId}`);
   };
 
-  const days = date?.from && date?.to ? Math.round((date.to.getTime() - date.from.getTime()) / (1000 * 3600 * 24)) : 0;
+  const days = date?.from && date?.to ? Math.max(1, Math.ceil((date.to.getTime() - date.from.getTime()) / (1000 * 3600 * 24))) : 0;
   const total = days * car.pricePerDay;
 
   return (

@@ -35,9 +35,24 @@ const formSchema = z.object({
 
 export function ProfileForm() {
   const [loading, setLoading] = useState(false);
-  const [user, setUser] = useState<User | null>(auth.currentUser);
+  const [user, setUser] = useState<User | null>(null);
   const { toast } = useToast();
   const router = useRouter();
+
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((currentUser) => {
+        if (currentUser) {
+            setUser(currentUser);
+            form.reset({
+                name: currentUser.displayName || "",
+                email: currentUser.email || "",
+            });
+        } else {
+            router.push("/login");
+        }
+    });
+    return () => unsubscribe();
+  }, [router]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -47,15 +62,6 @@ export function ProfileForm() {
     },
   });
 
-  useEffect(() => {
-    if (user) {
-      form.reset({
-        name: user.displayName || "",
-        email: user.email || "",
-      });
-    }
-  }, [user, form]);
-  
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!user) {
         toast({ title: "Not authenticated", description: "You must be logged in to update your profile.", variant: "destructive"});
@@ -105,7 +111,9 @@ export function ProfileForm() {
                 <CardDescription>Please wait...</CardDescription>
             </CardHeader>
             <CardContent>
-                <Loader2 className="mr-2 h-8 w-8 animate-spin" />
+                <div className="flex justify-center items-center p-8">
+                  <Loader2 className="h-8 w-8 animate-spin" />
+                </div>
             </CardContent>
         </Card>
     )
