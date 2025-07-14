@@ -8,7 +8,7 @@ import { cars } from "@/lib/data";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Star, Search, Calendar, Car } from "lucide-react";
+import { ArrowRight, Star, Search, Calendar, Car as CarIcon } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -28,6 +28,11 @@ export default function Home() {
     { name: "Mike L.", avatar: "https://placehold.co/40x40.png", hint: "man portrait", text: "Excellent customer service and a fantastic selection of vehicles. The Tesla Model S was an absolute dream to drive.", rating: 5 },
     { name: "Emily R.", avatar: "https://placehold.co/40x40.png", hint: "person smiling", text: "I rented a Jeep for a weekend trip and it couldn't have been better. The car was ready on time and the whole experience was hassle-free.", rating: 5 },
   ];
+
+  const sectionVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  };
 
   return (
     <div className="flex flex-col gap-16 sm:gap-24 -mt-8">
@@ -76,7 +81,12 @@ export default function Home() {
 
       <div className="container space-y-16 sm:space-y-24">
         {/* Featured Cars Section */}
-        <section>
+        <motion.section
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <h2 className="text-3xl font-bold tracking-tight text-center">Featured Fleet</h2>
           <p className="text-center mt-2 text-muted-foreground">Handpicked for your driving pleasure.</p>
           <Carousel
@@ -103,10 +113,15 @@ export default function Home() {
                 <Link href="/#car-filters">View All Cars</Link>
             </Button>
           </div>
-        </section>
+        </motion.section>
 
         {/* How It Works Section */}
-        <section>
+        <motion.section
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <h2 className="text-3xl font-bold tracking-tight text-center">Get on the Road in 3 Easy Steps</h2>
           <div className="mt-12 grid md:grid-cols-3 gap-8 text-center">
             <div className="flex flex-col items-center">
@@ -125,16 +140,21 @@ export default function Home() {
             </div>
             <div className="flex flex-col items-center">
               <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 border-2 border-primary/20 text-primary mb-4">
-                <Car className="h-8 w-8" />
+                <CarIcon className="h-8 w-8" />
               </div>
               <h3 className="text-xl font-semibold">3. Pick Up & Drive</h3>
               <p className="text-muted-foreground mt-2">Pick up your car from the designated location and start your journey.</p>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Testimonials Section */}
-        <section>
+        <motion.section
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <h2 className="text-3xl font-bold tracking-tight text-center">What Our Customers Say</h2>
           <div className="mt-12 grid lg:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
@@ -157,7 +177,7 @@ export default function Home() {
               </Card>
             ))}
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );
