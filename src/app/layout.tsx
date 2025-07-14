@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Link from 'next/link';
-import { Bot, Car, Home, ListOrdered } from 'lucide-react';
+import { Bot, Car, FileLock, Home, ListOrdered, User } from 'lucide-react';
 import { SidebarProvider, Sidebar, SidebarInset, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import { Toaster } from "@/components/ui/toaster"
 import { Header } from '@/components/header';
@@ -53,6 +53,22 @@ export default function RootLayout({
                     <Link href="/ai-assistant">
                       <Bot />
                       <span>AI Assistant</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Profile">
+                    <Link href="/profile">
+                      <User />
+                      <span>Profile</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Admin">
+                    <Link href="/admin">
+                      <FileLock />
+                      <span>Admin</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
