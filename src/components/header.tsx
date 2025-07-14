@@ -90,20 +90,21 @@ export function Header() {
             {/* Middle: Desktop Nav */}
             <nav className="hidden md:flex flex-1 justify-center gap-6 text-sm font-medium">
               {navLinks.map(link => (
-                <Link key={link.href} href={link.href} className="text-foreground/60 transition-colors hover:text-foreground/80">
-                  {link.label}
+                <Link key={link.href} href={link.href} className="group text-foreground/80 transition-colors hover:text-foreground flex flex-col items-center">
+                   <span>{link.label}</span>
+                   <span className="mt-1 block h-0.5 w-full scale-x-0 transform bg-primary transition-transform duration-300 group-hover:scale-x-100"></span>
                 </Link>
               ))}
             </nav>
 
             {/* Right: Actions */}
             <div className="hidden md:flex flex-1 justify-end items-center gap-2">
-              <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+              <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} className="hover:text-primary">
                 <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                 <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                 <span className="sr-only">Toggle theme</span>
               </Button>
-              <Button variant="ghost" size="icon" asChild>
+              <Button variant="ghost" size="icon" asChild className="hover:text-primary">
                 <Link href="/bookings">
                     <ShoppingCart />
                     <span className="sr-only">Booking Cart</span>
