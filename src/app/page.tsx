@@ -35,9 +35,9 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col gap-16 sm:gap-24 -mt-8">
+    <div className="flex flex-col gap-16 sm:gap-24">
       {/* Hero Section */}
-      <section ref={heroRef} className="relative h-[80vh] w-full -mx-4 sm:-mx-6 lg:-mx-8 overflow-hidden">
+      <section ref={heroRef} className="relative h-[80vh] w-full overflow-hidden">
         <motion.div
           className="absolute inset-0 z-0"
           style={{ y: backgroundY }}
@@ -75,7 +75,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <div id="car-filters" className="container -mt-40 relative z-20">
+      <div id="car-filters" className="container -mt-48 relative z-20">
         <CarFilters />
       </div>
 
