@@ -16,6 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Separator } from "./ui/separator";
+import { bookings } from "@/lib/data";
 
 export function CarDetails({ car }: { car: Car }) {
   const [date, setDate] = React.useState<DateRange | undefined>({
@@ -26,11 +27,42 @@ export function CarDetails({ car }: { car: Car }) {
   const router = useRouter();
 
   const handleBooking = () => {
+    if (!date?.from || !date?.to) {
+      toast({
+        title: "Incomplete Dates",
+        description: "Please select a start and end date.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const days = Math.round((date.to.getTime() - date.from.getTime()) / (1000 * 3600 * 24));
+    const total = days * car.pricePerDay;
+    
+    // In a real app, this would come from the authenticated user session
+    const mockUser = { name: "Jane Smith", email: "jane.smith@example.com" };
+    const newBookingId = `b${bookings.length + 1}`;
+
+    const newBooking = {
+      id: newBookingId,
+      carId: car.id,
+      userId: 'u2', // Mock user ID
+      startDate: date.from,
+      endDate: date.to,
+      totalPrice: total,
+      status: 'Confirmed' as const,
+      createdAt: new Date(),
+      car,
+      user: mockUser,
+    };
+    
+    bookings.push(newBooking);
+
     toast({
       title: "Booking Successful!",
       description: `You have booked the ${car.name}.`,
     });
-    router.push('/bookings?new=true');
+    router.push(`/bookings/${newBookingId}`);
   };
 
   const days = date?.from && date?.to ? Math.round((date.to.getTime() - date.from.getTime()) / (1000 * 3600 * 24)) : 0;

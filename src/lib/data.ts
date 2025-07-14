@@ -99,6 +99,11 @@ export const cars: Car[] = [
   },
 ];
 
+const mockUsers = [
+  { uid: 'u1', name: 'John Doe', email: 'john.doe@example.com', role: 'user' as const, createdAt: new Date() },
+  { uid: 'u2', name: 'Jane Smith', email: 'jane.smith@example.com', role: 'user' as const, createdAt: new Date() }
+];
+
 export const bookings: Booking[] = [
   {
     id: 'b1',
@@ -109,9 +114,8 @@ export const bookings: Booking[] = [
     totalPrice: 480,
     status: 'Confirmed',
     createdAt: new Date('2024-07-20'),
-    // Denormalized data for easy access
-    car: cars[1], 
-    user: { name: 'John Doe', email: 'john.doe@example.com' },
+    car: cars.find(c => c.id === '2'), 
+    user: { name: mockUsers[0].name, email: mockUsers[0].email },
   },
   {
     id: 'b2',
@@ -122,8 +126,7 @@ export const bookings: Booking[] = [
     totalPrice: 550,
     status: 'Completed',
     createdAt: new Date('2024-07-25'),
-    // Denormalized data for easy access
-    car: cars[2],
-    user: { name: 'Jane Smith', email: 'jane.smith@example.com' },
+    car: cars.find(c => c.id === '3'),
+    user: { name: mockUsers[1].name, email: mockUsers[1].email },
   },
 ];
