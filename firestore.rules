@@ -1,0 +1,28 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow public read access to cars
+    match /cars/{carId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == 'admin'; // Or some admin role check
+    }
+
+    // Allow users to create, read, update, and delete their own user document
+    match /users/{userId} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null;
+    }
+
+    // Allow users to manage their own bookings
+    match /bookings/{bookingId} {
+      allow read, write, create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+
+    // Explicitly deny anything not matched above
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
