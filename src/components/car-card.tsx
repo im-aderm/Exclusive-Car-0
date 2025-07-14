@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Badge } from "@/components/ui/badge";
-import { Fuel, Users, MapPin } from "lucide-react";
+import { Fuel, Users, MapPin, Star } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 
 export function CarCard({ car }: { car: Car }) {
@@ -30,7 +31,13 @@ export function CarCard({ car }: { car: Car }) {
         </Carousel>
       </CardHeader>
       <CardContent className="flex-grow pt-6">
-        <CardTitle>{car.name}</CardTitle>
+        <div className="flex justify-between items-start">
+            <CardTitle>{car.name}</CardTitle>
+            <div className="flex items-center gap-1 flex-shrink-0">
+                <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                <span className="font-semibold text-sm">{car.rating.toFixed(1)}</span>
+            </div>
+        </div>
         <div className="flex items-center gap-2 text-muted-foreground text-sm mt-1">
           <MapPin className="w-4 h-4" />
           <span>{car.location}</span>

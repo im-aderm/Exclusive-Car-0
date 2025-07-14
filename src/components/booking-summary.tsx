@@ -27,11 +27,12 @@ export function BookingSummary({ booking }: { booking: Booking }) {
     return <div>Loading booking...</div>;
   }
 
-  const statusColors = {
+  const statusColors: { [key: string]: string } = {
     Confirmed: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
     Completed: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
     Pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
     Cancelled: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
+    'In Progress': 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
   };
 
   return (
@@ -94,7 +95,7 @@ export function BookingSummary({ booking }: { booking: Booking }) {
         <div className="flex gap-2">
           {booking.status === 'Confirmed' && <Button variant="outline">Modify Booking</Button>}
           {booking.status === 'Confirmed' && <Button onClick={handlePayment}>Pay Now</Button>}
-          {booking.status === 'Completed' && <Button variant="secondary">Leave a Review</Button>}
+          {booking.status === 'Completed' && <Button asChild variant="secondary"><Link href={`/cars/${booking.carId}#reviews`}>Leave a Review</Link></Button>}
         </div>
       </CardFooter>
     </Card>

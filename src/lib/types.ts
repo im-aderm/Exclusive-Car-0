@@ -9,6 +9,18 @@ export interface Car {
   seats: number;
   fuelType: 'Gasoline' | 'Diesel' | 'Electric';
   isAvailable?: boolean;
+  rating: number;
+  reviews: Review[];
+}
+
+export interface Review {
+  id: string;
+  userId: string;
+  userName: string;
+  userAvatar: string;
+  rating: number;
+  comment: string;
+  createdAt: Date;
 }
 
 export interface User {

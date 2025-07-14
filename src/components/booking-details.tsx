@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Separator } from "./ui/separator";
 import { useFlutterwave, closePaymentModal } from 'flutterwave-react-v3';
 import { processPayment } from "@/ai/flows/payment-flow";
+import Link from "next/link";
 
 export function BookingDetails({ booking }: { booking: Booking }) {
   const { toast } = useToast();
@@ -190,7 +191,7 @@ export function BookingDetails({ booking }: { booking: Booking }) {
           <CardFooter className="flex justify-end gap-2">
             {booking.status === 'Confirmed' && <Button variant="outline">Modify Booking</Button>}
             {booking.status === 'Confirmed' && <Button onClick={handlePayment}>Pay Now</Button>}
-            {booking.status === 'Completed' && <Button variant="secondary">Leave a Review</Button>}
+            {booking.status === 'Completed' && <Button asChild variant="secondary"><Link href={`/cars/${booking.carId}#reviews`}>Leave a Review</Link></Button>}
           </CardFooter>
         </Card>
       </div>

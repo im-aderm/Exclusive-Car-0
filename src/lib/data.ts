@@ -1,4 +1,9 @@
-import { Car, Booking, User } from './types';
+import { Car, Booking, User, Review } from './types';
+
+const reviews: Review[] = [
+  { id: 'r1', userId: 'u1', userName: 'John Doe', userAvatar: 'https://placehold.co/40x40.png', rating: 5, comment: "Amazing car, smooth ride and great service!", createdAt: new Date('2024-08-16') },
+  { id: 'r2', userId: 'u2', userName: 'Jane Smith', userAvatar: 'https://placehold.co/40x40.png', rating: 4, comment: "The car was clean and comfortable. The pickup process could have been faster.", createdAt: new Date('2024-08-17') },
+];
 
 export const cars: Car[] = [
   {
@@ -12,6 +17,8 @@ export const cars: Car[] = [
     seats: 5,
     fuelType: 'Electric',
     isAvailable: true,
+    rating: 4.8,
+    reviews: reviews,
   },
   {
     id: '2',
@@ -24,6 +31,8 @@ export const cars: Car[] = [
     seats: 4,
     fuelType: 'Gasoline',
     isAvailable: true,
+    rating: 4.5,
+    reviews: reviews,
   },
   {
     id: '3',
@@ -36,6 +45,8 @@ export const cars: Car[] = [
     seats: 5,
     fuelType: 'Gasoline',
     isAvailable: true,
+    rating: 4.7,
+    reviews: reviews,
   },
   {
     id: '4',
@@ -48,6 +59,8 @@ export const cars: Car[] = [
     seats: 5,
     fuelType: 'Gasoline',
     isAvailable: true,
+    rating: 4.2,
+    reviews: [],
   },
   {
     id: '5',
@@ -60,6 +73,8 @@ export const cars: Car[] = [
     seats: 6,
     fuelType: 'Gasoline',
     isAvailable: true,
+    rating: 4.9,
+    reviews: [],
   },
   {
     id: '6',
@@ -72,6 +87,8 @@ export const cars: Car[] = [
     seats: 4,
     fuelType: 'Gasoline',
     isAvailable: true,
+    rating: 5.0,
+    reviews: [],
   },
   {
     id: '7',
@@ -84,6 +101,8 @@ export const cars: Car[] = [
     seats: 5,
     fuelType: 'Gasoline',
     isAvailable: true,
+    rating: 4.6,
+    reviews: [],
   },
   {
     id: '8',
@@ -96,6 +115,8 @@ export const cars: Car[] = [
     seats: 5,
     fuelType: 'Electric',
     isAvailable: true,
+    rating: 4.8,
+    reviews: [],
   },
 ];
 

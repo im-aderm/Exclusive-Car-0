@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Badge } from "@/components/ui/badge";
-import { Fuel, Users, MapPin, Calendar as CalendarIcon, CheckCircle } from "lucide-react";
+import { Fuel, Users, MapPin, Calendar as CalendarIcon, CheckCircle, Star, MessageSquare } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Calendar } from "./ui/calendar";
 import { useToast } from "@/hooks/use-toast";
@@ -17,6 +17,57 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Separator } from "./ui/separator";
 import { bookings } from "@/lib/data";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Textarea } from "./ui/textarea";
+import { Input } from "./ui/input";
+
+function CarReviews({ car }: { car: Car }) {
+  return (
+    <Card id="reviews">
+      <CardHeader>
+        <CardTitle>Customer Reviews</CardTitle>
+        <div className="flex items-center gap-2">
+            <div className="flex items-center">
+                {[...Array(5)].map((_, i) => (
+                    <Star key={i} className={cn("h-5 w-5", i < Math.round(car.rating) ? "text-yellow-400 fill-yellow-400" : "text-muted-foreground")} />
+                ))}
+            </div>
+            <span className="text-muted-foreground">{car.rating.toFixed(1)} ({car.reviews.length} reviews)</span>
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {car.reviews.map(review => (
+          <div key={review.id} className="flex gap-4">
+            <Avatar>
+              <AvatarImage src={review.userAvatar} alt={review.userName} data-ai-hint="person avatar" />
+              <AvatarFallback>{review.userName.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <div className="flex-1">
+              <div className="flex justify-between items-center">
+                <p className="font-semibold">{review.userName}</p>
+                 <div className="flex items-center">
+                    {[...Array(5)].map((_, i) => (
+                        <Star key={i} className={cn("h-4 w-4", i < review.rating ? "text-yellow-400 fill-yellow-400" : "text-muted-foreground")} />
+                    ))}
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground">{format(review.createdAt, "PPP")}</p>
+              <p className="mt-2 text-sm">{review.comment}</p>
+            </div>
+          </div>
+        ))}
+        <Separator />
+        <div>
+            <h4 className="font-semibold mb-4">Leave your review</h4>
+            <form className="space-y-4">
+                <Textarea placeholder="Write your comment..." />
+                <Button>Submit Review</Button>
+            </form>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
 
 export function CarDetails({ car }: { car: Car }) {
   const [date, setDate] = React.useState<DateRange | undefined>({
@@ -71,15 +122,22 @@ export function CarDetails({ car }: { car: Car }) {
   return (
     <div className="flex flex-col gap-8">
        <header>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {car.name}
-        </h1>
+        <div className="flex items-center gap-4">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {car.name}
+            </h1>
+            <div className="flex items-center gap-1">
+                 <Star className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                 <span className="font-bold">{car.rating.toFixed(1)}</span>
+                 <span className="text-sm text-muted-foreground">({car.reviews.length} reviews)</span>
+            </div>
+        </div>
         <p className="mt-2 text-lg text-muted-foreground">
           {car.type} - {car.location}
         </p>
       </header>
       <div className="grid md:grid-cols-3 gap-8">
-        <div className="md:col-span-2">
+        <div className="md:col-span-2 space-y-8">
             <Carousel className="w-full rounded-lg overflow-hidden border">
                 <CarouselContent>
                     {car.images.map((img, i) => (
@@ -93,7 +151,7 @@ export function CarDetails({ car }: { car: Car }) {
                 <CarouselPrevious className="absolute left-4" />
                 <CarouselNext className="absolute right-4" />
             </Carousel>
-            <Card className="mt-8">
+            <Card>
                 <CardHeader>
                     <CardTitle>Features</CardTitle>
                 </CardHeader>
@@ -114,6 +172,7 @@ export function CarDetails({ car }: { car: Car }) {
                     </div>
                 </CardContent>
             </Card>
+            <CarReviews car={car} />
         </div>
         <div>
             <Card className="sticky top-24">
@@ -161,14 +220,31 @@ export function CarDetails({ car }: { car: Car }) {
                             />
                         </PopoverContent>
                     </Popover>
-                    <Separator />
-                     <div className="flex justify-between items-center">
-                        <span className="text-muted-foreground">{days} days</span>
-                        <span className="font-bold text-lg">${total.toFixed(2)}</span>
+                    <div className="space-y-2">
+                        <Label htmlFor="promo">Promo Code</Label>
+                        <div className="flex gap-2">
+                            <Input id="promo" placeholder="Enter code" />
+                            <Button variant="outline">Apply</Button>
+                        </div>
                     </div>
+                    <Separator />
+                     <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                            <span className="text-muted-foreground">${car.pricePerDay} x {days} days</span>
+                            <span className="font-medium">${(car.pricePerDay * days).toFixed(2)}</span>
+                        </div>
+                         <div className="flex justify-between items-center">
+                            <span className="text-muted-foreground">Service fee</span>
+                            <span className="font-medium">$0.00</span>
+                        </div>
+                         <div className="flex justify-between items-center font-bold text-lg">
+                            <span>Total</span>
+                            <span>${total.toFixed(2)}</span>
+                        </div>
+                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button onClick={handleBooking} className="w-full">Confirm Booking</Button>
+                    <Button onClick={handleBooking} className="w-full" size="lg">Confirm Booking</Button>
                 </CardFooter>
             </Card>
         </div>
