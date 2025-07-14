@@ -73,13 +73,11 @@ export function Header() {
 
   return (
     <header className={cn(
-      "fixed top-4 inset-x-0 z-50 transition-all duration-300 mx-auto",
-       "max-w-7xl px-4"
+      "fixed top-0 inset-x-0 z-50 transition-all duration-300"
     )}>
       <div className={cn(
-        "relative flex h-16 items-center transition-all duration-300",
-        "rounded-lg border",
-        isScrolled ? "border-border bg-background/80 backdrop-blur-sm" : "border-transparent bg-transparent"
+        "relative flex h-16 items-center transition-all duration-300 container",
+        isScrolled ? "bg-background/80 backdrop-blur-sm border-b" : "bg-transparent"
       )}>
         <div className="container flex items-center">
             {/* Left: Logo */}
@@ -104,7 +102,7 @@ export function Header() {
                 <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                 <span className="sr-only">Toggle theme</span>
               </Button>
-              <Button variant="ghost" size="icon" asChild className="hover:text-primary">
+              <Button size="icon" asChild>
                 <Link href="/bookings">
                     <ShoppingCart />
                     <span className="sr-only">Booking Cart</span>
