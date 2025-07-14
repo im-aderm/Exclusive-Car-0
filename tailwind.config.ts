@@ -72,6 +72,7 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        glass: 'rgba(255, 255, 255, 0.1)',
       },
       borderRadius: {
         lg: 'var(--radius)',

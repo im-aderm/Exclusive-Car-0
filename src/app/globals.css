@@ -86,3 +86,9 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .saturate-150 {
+    filter: saturate(1.5);
+  }
+}
