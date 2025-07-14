@@ -10,20 +10,73 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "./ui/separator";
+import { useFlutterwave, closePaymentModal } from 'flutterwave-react-v3';
+import { processPayment } from "@/ai/flows/payment-flow";
 
 export function BookingDetails({ booking }: { booking: Booking }) {
   const { toast } = useToast();
 
-  const handlePayment = () => {
-    toast({
-      title: "Payment Successful",
-      description: "Your payment has been processed.",
+  const handleFlutterwavePayment = useFlutterwave({
+    public_key: 'FLWPUBK_TEST-b0162a859d519b59632f144d1f467b7f-X', // Replace with your public key
+    tx_ref: `${booking.id}-${Date.now()}`,
+    amount: booking.totalPrice,
+    currency: 'USD',
+    payment_options: 'card,mobilemoney,ussd',
+    customer: {
+      email: booking.user?.email || 'guest@example.com',
+      phone_number: '08102909304',
+      name: booking.user?.name || 'Guest User',
+    },
+    customizations: {
+      title: 'AutoPilot Car Rental',
+      description: `Payment for booking ${booking.id}`,
+      logo: 'https://www.logolynx.com/images/logolynx/22/2239ca38f5505fbfce7e55bbc0604386.jpeg',
+    },
+  });
+
+  const handlePayment = async () => {
+    handleFlutterwavePayment({
+      callback: async (response) => {
+        console.log(response);
+        if (response.status === 'successful') {
+          // Verify payment with our backend
+          const paymentResult = await processPayment({
+            bookingId: booking.id,
+            amount: booking.totalPrice,
+            currency: 'USD',
+            transactionId: response.transaction_id!.toString(),
+          });
+
+          if (paymentResult.success) {
+            toast({
+              title: "Payment Successful",
+              description: "Your payment has been processed and booking is confirmed.",
+            });
+            // Here you would typically update the booking status in your UI
+            // For example, by refetching the booking data.
+          } else {
+             toast({
+              title: "Payment Verification Failed",
+              description: paymentResult.message,
+              variant: "destructive",
+            });
+          }
+        } else {
+          toast({
+            title: "Payment Failed",
+            description: "Your payment could not be processed.",
+            variant: "destructive",
+          });
+        }
+        closePaymentModal();
+      },
+      onClose: () => {
+        console.log('Payment modal closed');
+      },
     });
   };
 
   if (!booking.car || !booking.user) {
-    // This can happen if the denormalized data isn't loaded yet.
-    // You could show a loading skeleton here.
     return <div>Loading booking details...</div>;
   }
 
