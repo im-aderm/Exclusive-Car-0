@@ -11,7 +11,9 @@ import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Logo } from './logo';
-import { Bot, Car, FileLock, Home, ListOrdered, User as UserIcon, Shield } from 'lucide-react';
+import { Bot, Car, FileLock, Home, ListOrdered, User as UserIcon, Shield, Menu, X } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from './ui/sheet';
+import { Separator } from './ui/separator';
 
 export function Header() {
   const [user, setUser] = useState<User | null>(null);
@@ -67,32 +69,93 @@ export function Header() {
           </Link>
         </nav>
         <div className="flex-1" />
-        {user ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={user.photoURL || `https://placehold.co/40x40.png`} alt={user.displayName || 'User'} data-ai-hint="person avatar" />
-                  <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
-                </Avatar>
+        <div className="hidden md:flex items-center gap-4">
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.photoURL || `https://placehold.co/40x40.png`} alt={user.displayName || 'User'} data-ai-hint="person avatar" />
+                    <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>{user.displayName || 'My Account'}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild><Link href="/profile">Profile</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/bookings">My Bookings</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/driver">Driver</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/admin">Admin</Link></DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button asChild>
+              <Link href="/login">Login</Link>
+            </Button>
+          )}
+        </div>
+        <div className="md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu />
+                <span className="sr-only">Open menu</span>
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>{user.displayName || 'My Account'}</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild><Link href="/profile">Profile</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/bookings">My Bookings</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/driver">Driver</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/admin">Admin</Link></DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        ) : (
-          <Button asChild>
-            <Link href="/login">Login</Link>
-          </Button>
-        )}
+            </SheetTrigger>
+            <SheetContent>
+              <div className="flex flex-col h-full">
+                <div className="flex justify-between items-center">
+                   <Logo />
+                   <SheetClose asChild>
+                      <Button variant="ghost" size="icon">
+                        <X />
+                        <span className="sr-only">Close menu</span>
+                      </Button>
+                   </SheetClose>
+                </div>
+                <Separator className="my-4" />
+                <nav className="flex flex-col gap-4">
+                  <SheetClose asChild>
+                    <Link href="/" className="text-lg font-medium">Discover</Link>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Link href="/bookings" className="text-lg font-medium">My Bookings</Link>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Link href="/ai-assistant" className="text-lg font-medium">AI Assistant</Link>
+                  </SheetClose>
+                </nav>
+                <div className="mt-auto">
+                  {user ? (
+                    <div className="flex flex-col gap-2">
+                       <Separator className="my-4" />
+                       <div className="flex items-center gap-2 mb-2">
+                         <Avatar className="h-10 w-10">
+                            <AvatarImage src={user.photoURL || `https://placehold.co/40x40.png`} alt={user.displayName || 'User'} data-ai-hint="person avatar" />
+                            <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
+                          </Avatar>
+                          <div className="font-medium">{user.displayName}</div>
+                       </div>
+                       <SheetClose asChild><Link href="/profile">Profile</Link></SheetClose>
+                       <SheetClose asChild><Link href="/driver">Driver Dashboard</Link></SheetClose>
+                       <SheetClose asChild><Link href="/admin">Admin Dashboard</Link></SheetClose>
+                       <Button onClick={handleLogout} className="mt-4">Log out</Button>
+                    </div>
+                  ) : (
+                    <SheetClose asChild>
+                      <Button asChild className="w-full">
+                        <Link href="/login">Login</Link>
+                      </Button>
+                    </SheetClose>
+                  )}
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
