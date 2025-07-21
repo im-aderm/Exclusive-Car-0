@@ -9,5 +9,9 @@ export default function CarDetailPage({ params }: { params: { id: string } }) {
     notFound();
   }
 
-  return <CarDetails car={car} />;
+  return (
+    <div className="container mx-auto px-4 py-12">
+        <CarDetails car={car} />
+    </div>
+  );
 }

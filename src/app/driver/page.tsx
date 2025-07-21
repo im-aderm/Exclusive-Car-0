@@ -2,9 +2,9 @@ import { DriverDashboard } from "@/components/driver-dashboard";
 
 export default function DriverPage() {
   return (
-    <div className="flex flex-col gap-8">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+    <div className="container mx-auto px-4 py-12">
+      <header className="mb-8">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Driver Dashboard
         </h1>
         <p className="mt-2 text-lg text-muted-foreground">

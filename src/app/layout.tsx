@@ -15,6 +15,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -29,14 +30,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow pt-16">
-              {children}
-            </main>
-            <Footer />
-          </div>
-          <Toaster />
+              <div className="flex flex-col min-h-screen">
+                <Header />
+                <main className="flex-grow pt-16">
+                  {children}
+                </main>
+                <Footer />
+              </div>
+              <Toaster />
         </ThemeProvider>
       </body>
     </html>
