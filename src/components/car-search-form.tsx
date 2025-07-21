@@ -7,56 +7,43 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 import { Input } from './ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select'
 import { Button } from './ui/button'
-import { Label } from './ui/label'
 import { MapPin, Calendar, Car, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { motion } from "framer-motion"
 
 const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports Car"];
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
         <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-4 items-end", isOneWay ? "lg:grid-cols-5" : "lg:grid-cols-6")}>
-            <div>
-                <Label htmlFor="pickup-loc">Pick-up Location</Label>
-                <div className="relative mt-1">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="pickup-loc" placeholder="Enter a city or airport" className="pl-10 transition-all focus:scale-[1.02]" />
-                </div>
+            <div className="relative">
+                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input id="pickup-loc" placeholder="Pick-up Location" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
             </div>
             
             {!isOneWay && (
-                 <div>
-                    <Label htmlFor="dropoff-loc">Drop-off Location</Label>
-                    <div className="relative mt-1">
-                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input id="dropoff-loc" placeholder="Same as pick-up" className="pl-10 transition-all focus:scale-[1.02]" />
-                    </div>
+                 <div className="relative">
+                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="dropoff-loc" placeholder="Drop-off Location" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
                 </div>
             )}
 
-            <div>
-                <Label htmlFor="pickup-date">Pick-up Date & Time</Label>
-                <div className="relative mt-1">
-                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="pickup-date" type="datetime-local" className="pl-10 transition-all focus:scale-[1.02]" defaultValue={new Date().toISOString().slice(0, 16)} />
-                </div>
+            <div className="relative">
+                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input id="pickup-date" type="datetime-local" placeholder="Pick-up Date & Time" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" defaultValue={new Date().toISOString().slice(0, 16)} />
             </div>
 
-            <div>
-                <Label htmlFor="dropoff-date">Drop-off Date & Time</Label>
-                <div className="relative mt-1">
-                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="dropoff-date" type="datetime-local" className="pl-10 transition-all focus:scale-[1.02]" defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16)} />
-                </div>
+            <div className="relative">
+                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input id="dropoff-date" type="datetime-local" placeholder="Drop-off Date & Time" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16)} />
             </div>
             
             <div>
-                <Label>Car Type</Label>
                 <Select>
-                    <SelectTrigger className="mt-1 transition-all focus:scale-[1.02]">
+                    <SelectTrigger className="transition-all focus:scale-[1.02] hover:scale-[1.01]">
                         <div className="flex items-center gap-2">
                         <Car className="h-4 w-4 text-muted-foreground" />
-                        <SelectValue placeholder="Any Type" />
+                        <SelectValue placeholder="Car Type" />
                         </div>
                     </SelectTrigger>
                     <SelectContent>

@@ -37,7 +37,7 @@ export function HeroSection() {
       </motion.div>
       
       <motion.div 
-        className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 text-center sm:p-8 lg:p-12"
+        className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 pb-12 text-center sm:p-8"
         initial="hidden"
         animate="visible"
         variants={{
@@ -59,7 +59,7 @@ export function HeroSection() {
             </motion.p>
         </div>
         <motion.div 
-            className="w-full md:w-[85%] lg:w-[95%] absolute bottom-12"
+            className="w-full md:w-[85%] lg:w-[95%] mx-4 sm:mx-0"
             variants={FADE_UP_ANIMATION_VARIANTS}
         >
           <CarSearchForm />
