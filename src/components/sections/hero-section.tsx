@@ -37,27 +37,29 @@ export function HeroSection() {
       </motion.div>
       
       <motion.div 
-        className="relative z-10 flex h-full w-full flex-col items-center justify-center p-4 text-center sm:p-8 lg:p-12"
+        className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 text-center sm:p-8 lg:p-12"
         initial="hidden"
         animate="visible"
         variants={{
           visible: { transition: { staggerChildren: 0.2 } },
         }}
         >
-          <motion.h1 
-            className="hidden md:block text-4xl md:text-5xl lg:text-6xl font-bold text-white text-shadow-lg"
-            variants={FADE_UP_ANIMATION_VARIANTS}
-            >
-            Find Your Perfect Drive
-          </motion.h1>
-          <motion.p 
-            className="hidden md:block mt-4 max-w-xl text-lg text-white/90 text-shadow"
-            variants={FADE_UP_ANIMATION_VARIANTS}
-            >
-            Book from a stunning collection of luxury and exotic cars. Seamless rentals for an unforgettable journey.
-          </motion.p>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full px-4">
+            <motion.h1 
+                className="hidden md:block text-4xl md:text-5xl lg:text-6xl font-bold text-white text-shadow-lg"
+                variants={FADE_UP_ANIMATION_VARIANTS}
+                >
+                Find Your Perfect Drive
+            </motion.h1>
+            <motion.p 
+                className="hidden md:block mt-4 max-w-xl mx-auto text-lg text-white/90 text-shadow"
+                variants={FADE_UP_ANIMATION_VARIANTS}
+                >
+                Book from a stunning collection of luxury and exotic cars. Seamless rentals for an unforgettable journey.
+            </motion.p>
+        </div>
         <motion.div 
-            className="w-full md:w-[85%] absolute bottom-12"
+            className="w-full md:w-[85%] lg:w-[95%] absolute bottom-12"
             variants={FADE_UP_ANIMATION_VARIANTS}
         >
           <CarSearchForm />
