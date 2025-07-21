@@ -31,7 +31,7 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
       </motion.div>
       
-      <div className="relative z-10 flex flex-col items-center justify-center h-full p-4">
+      <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 pt-16">
           <motion.div
           style={{ y: textY }}
           className="flex flex-col items-center text-center"

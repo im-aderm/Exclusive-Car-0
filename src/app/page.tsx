@@ -1,15 +1,15 @@
 "use client"
 
 import { FeaturedCarsSection } from "@/components/sections/featured-cars-section";
-import { HeroSection } from "@/components/sections/hero-section";
+import { HeroSlider } from "@/components/sections/hero-slider";
 import { HowItWorksSection } from "@/components/sections/how-it-works-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 
 export default function Home() {
   return (
     <div className="flex flex-col">
-      <HeroSection />
-      <div className="container space-y-16 sm:space-y-24">
+      <HeroSlider />
+      <div className="container space-y-16 sm:space-y-24 py-16">
         <FeaturedCarsSection />
         <HowItWorksSection />
         <TestimonialsSection />

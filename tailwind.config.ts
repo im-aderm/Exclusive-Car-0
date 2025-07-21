@@ -79,6 +79,10 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      textShadow: {
+        DEFAULT: '0 1px 3px rgb(0 0 0 / 0.2)',
+        lg: '0 2px 5px rgb(0 0 0 / 0.3)',
+      },
       keyframes: {
         'accordion-down': {
           from: {
@@ -96,12 +100,35 @@ export default {
             height: '0',
           },
         },
+        'ken-burns': {
+            '0%': { transform: 'scale(1) translate(0, 0)', opacity: 1 },
+            '100%': { transform: 'scale(1.1) translate(-2%, 2%)', opacity: 1 },
+        },
+        'autoplay-progress': {
+            from: { width: '0%' },
+            to: { width: '100%' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'ken-burns': 'ken-burns 8s ease-in-out infinite alternate-reverse both',
+        'autoplay-progress': 'autoplay-progress linear 1 forwards',
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    function ({ theme, addUtilities }: { theme: any, addUtilities: any }) {
+      const newUtilities = {
+        '.text-shadow': {
+          textShadow: theme('textShadow.DEFAULT'),
+        },
+        '.text-shadow-lg': {
+          textShadow: theme('textShadow.lg'),
+        },
+      }
+      addUtilities(newUtilities, ['responsive', 'hover'])
+    }
+  ],
 } satisfies Config;

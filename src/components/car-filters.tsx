@@ -4,7 +4,7 @@
 import React from "react";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { CalendarIcon, MapPin, Car } from "lucide-react";
+import { CalendarIcon, MapPin, Car, Search } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Calendar } from "./ui/calendar";
 import { cn } from "@/lib/utils";
@@ -18,13 +18,13 @@ export function CarFilters() {
   });
 
   return (
-    <div className="p-4 bg-glass rounded-lg border shadow-lg backdrop-blur-sm">
+    <div className="p-6 bg-white/20 dark:bg-black/20 backdrop-blur-md rounded-2xl border border-white/30 dark:border-black/30 shadow-lg">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
         
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 bg-white/50 dark:bg-black/50 p-2 rounded-lg">
           <MapPin className="h-5 w-5 text-muted-foreground" />
           <Select>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full border-0 bg-transparent focus:ring-0">
               <SelectValue placeholder="Location" />
             </SelectTrigger>
             <SelectContent>
@@ -39,10 +39,10 @@ export function CarFilters() {
           </Select>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 bg-white/50 dark:bg-black/50 p-2 rounded-lg">
           <Car className="h-5 w-5 text-muted-foreground" />
           <Select>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full border-0 bg-transparent focus:ring-0">
               <SelectValue placeholder="Car Type" />
             </SelectTrigger>
             <SelectContent>
@@ -61,7 +61,7 @@ export function CarFilters() {
               id="date"
               variant={"outline"}
               className={cn(
-                "w-full justify-start text-left font-normal",
+                "w-full justify-start text-left font-normal bg-white/50 dark:bg-black/50 border-0 hover:bg-white/70 dark:hover:bg-black/70",
                 !date && "text-muted-foreground"
               )}
             >
@@ -92,7 +92,10 @@ export function CarFilters() {
           </PopoverContent>
         </Popover>
         
-        <Button className="w-full lg:w-auto" size="lg">Search</Button>
+        <Button className="w-full lg:w-auto" size="lg">
+            <Search className="mr-2 h-4 w-4" />
+            Search
+        </Button>
       </div>
     </div>
   );
