@@ -18,29 +18,32 @@ export function CarFilters() {
   });
 
   return (
-    <div className="p-6 bg-white/20 dark:bg-black/20 backdrop-blur-md rounded-2xl border border-white/30 dark:border-black/30 shadow-lg">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+    <div className="p-4 bg-white/20 dark:bg-black/20 backdrop-blur-md rounded-2xl border border-white/30 dark:border-black/30 shadow-lg">
+      <div className="flex flex-col md:flex-row items-center gap-4">
         
-        <div className="flex items-center gap-2 bg-white/50 dark:bg-black/50 p-2 rounded-lg">
-          <MapPin className="h-5 w-5 text-muted-foreground" />
+        <div className="flex-1 w-full flex items-center gap-2 bg-white/50 dark:bg-black/50 p-2 rounded-lg">
+          <MapPin className="h-5 w-5 text-muted-foreground ml-2" />
           <Select>
             <SelectTrigger className="w-full border-0 bg-transparent focus:ring-0">
               <SelectValue placeholder="Location" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="sf">San Francisco, CA</SelectItem>
-              <SelectItem value="la">Los Angeles, CA</SelectItem>
-              <SelectItem value="den">Denver, CO</SelectItem>
-              <SelectItem value="ny">New York, NY</SelectItem>
-              <SelectItem value="aus">Austin, TX</SelectItem>
-              <SelectItem value="mia">Miami, FL</SelectItem>
-              <SelectItem value="sea">Seattle, WA</SelectItem>
+                <SelectItem value="sfo">San Francisco, CA</SelectItem>
+                <SelectItem value="lax">Los Angeles, CA</SelectItem>
+                <SelectItem value="den">Denver, CO</SelectItem>
+                <SelectItem value="jfk">New York, NY</SelectItem>
+                <SelectItem value="aus">Austin, TX</SelectItem>
+                <SelectItem value="mia">Miami, FL</SelectItem>
+                <SelectItem value="sea">Seattle, WA</SelectItem>
+                <SelectItem value="ord">Chicago, IL</SelectItem>
+                <SelectItem value="atl">Atlanta, GA</SelectItem>
+                <SelectItem value="bos">Boston, MA</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
-        <div className="flex items-center gap-2 bg-white/50 dark:bg-black/50 p-2 rounded-lg">
-          <Car className="h-5 w-5 text-muted-foreground" />
+        <div className="flex-1 w-full flex items-center gap-2 bg-white/50 dark:bg-black/50 p-2 rounded-lg">
+          <Car className="h-5 w-5 text-muted-foreground ml-2" />
           <Select>
             <SelectTrigger className="w-full border-0 bg-transparent focus:ring-0">
               <SelectValue placeholder="Car Type" />
@@ -61,11 +64,11 @@ export function CarFilters() {
               id="date"
               variant={"outline"}
               className={cn(
-                "w-full justify-start text-left font-normal bg-white/50 dark:bg-black/50 border-0 hover:bg-white/70 dark:hover:bg-black/70",
+                "flex-1 w-full justify-start text-left font-normal bg-white/50 dark:bg-black/50 border-0 hover:bg-white/70 dark:hover:bg-black/70 p-2 rounded-lg h-10 md:h-auto md:p-2",
                 !date && "text-muted-foreground"
               )}
             >
-              <CalendarIcon className="mr-2 h-4 w-4" />
+              <CalendarIcon className="mr-2 h-5 w-5 ml-2" />
               {date?.from ? (
                 date.to ? (
                   <>
@@ -92,7 +95,7 @@ export function CarFilters() {
           </PopoverContent>
         </Popover>
         
-        <Button className="w-full lg:w-auto" size="lg">
+        <Button className="w-full md:w-auto md:flex-initial" size="lg">
             <Search className="mr-2 h-4 w-4" />
             Search
         </Button>
@@ -100,3 +103,4 @@ export function CarFilters() {
     </div>
   );
 }
+

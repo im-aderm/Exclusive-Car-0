@@ -113,11 +113,12 @@ export const HeroSlider = () => {
                 {slides[selectedIndex].subHeadline}
             </p>
         </motion.div>
-
-        <div className="mt-8 w-full max-w-5xl">
-            <CarFilters />
-        </div>
       </div>
+      
+      <div className="absolute bottom-24 w-full max-w-5xl px-4">
+        <CarFilters />
+      </div>
+
 
       <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 flex justify-between">
         <PrevButton onClick={scrollPrev} disabled={prevBtnDisabled} />
