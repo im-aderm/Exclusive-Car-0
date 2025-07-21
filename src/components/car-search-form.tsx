@@ -14,7 +14,7 @@ const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports C
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
-        <div className="flex flex-col md:flex-row md:items-end md:gap-2 space-y-4 md:space-y-0">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:flex lg:flex-row lg:items-end gap-2 space-y-4 md:space-y-0">
             <div className="flex-1">
                 <Label htmlFor="pickup-loc">Pick-up Location</Label>
                 <div className="relative">
@@ -62,7 +62,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                 </Select>
             </div>
             
-            <Button size="lg" className="w-full md:w-auto">
+            <Button size="lg" className="w-full lg:w-auto h-10">
                 <Search className="mr-2 h-4 w-4" />
                 Find
             </Button>
