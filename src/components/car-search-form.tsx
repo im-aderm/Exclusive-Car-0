@@ -14,7 +14,7 @@ const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports C
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:flex lg:flex-row lg:items-end gap-2 space-y-4 md:space-y-0">
+        <div className="grid grid-cols-1 lg:flex lg:flex-row lg:items-end gap-2 space-y-4 lg:space-y-0">
             <div className="flex-1">
                 <Label htmlFor="pickup-loc">Pick-up Location</Label>
                 <div className="relative">
@@ -73,7 +73,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
 
 export function CarSearchForm() {
   return (
-    <Card className="w-full max-w-5xl bg-background/80 backdrop-blur-md border shadow-2xl">
+    <Card className="w-full mx-auto max-w-lg lg:max-w-7xl bg-background/80 backdrop-blur-md border shadow-2xl">
         <CardContent className="p-4 sm:p-6">
             <Tabs defaultValue="round-trip">
                 <TabsList className="grid w-fit grid-cols-2">
