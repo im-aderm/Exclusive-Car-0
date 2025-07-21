@@ -16,6 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { format } from "date-fns";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export function DriverDashboard() {
   // In a real app, you'd filter bookings for the currently logged-in driver
@@ -54,7 +55,9 @@ export function DriverDashboard() {
               </Badge>
             </TableCell>
             <TableCell className="text-right">
-              <Button variant="outline" size="sm">View Details</Button>
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/bookings/${booking.id}`}>View Details</Link>
+              </Button>
             </TableCell>
           </TableRow>
         )) : (
@@ -83,7 +86,7 @@ export function DriverDashboard() {
                 </TabsContent>
                 <TabsContent value="history" className="mt-4">
                     {renderJobTable(jobHistory)}
-                </TabsContent>
+                </Tabs-Content>
             </Tabs>
         </CardContent>
     </Card>
