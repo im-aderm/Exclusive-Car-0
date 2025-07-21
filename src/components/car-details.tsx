@@ -20,6 +20,7 @@ import { bookings } from "@/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Textarea } from "./ui/textarea";
 import { Input } from "./ui/input";
+import { Label } from "./ui/label";
 
 function CarReviews({ car }: { car: Car }) {
   return (
