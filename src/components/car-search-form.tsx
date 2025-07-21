@@ -14,7 +14,7 @@ const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports C
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
-        <div className={`grid grid-cols-1 md:grid-cols-3 ${isOneWay ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4 items-end`}>
+        <div className={`grid grid-cols-1 md:grid-cols-3 ${isOneWay ? 'lg:grid-cols-4' : 'lg:grid-cols-6'} gap-4 items-end`}>
             <div>
                 <Label htmlFor="pickup-loc">Pick-up Location</Label>
                 <div className="relative mt-1">
@@ -23,12 +23,12 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                 </div>
             </div>
             
-            {isOneWay && (
+            {!isOneWay && (
                  <div>
                     <Label htmlFor="dropoff-loc">Drop-off Location</Label>
                     <div className="relative mt-1">
                         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input id="dropoff-loc" placeholder="Enter a city or airport" className="pl-10 transition-all focus:scale-[1.02]" />
+                        <Input id="dropoff-loc" placeholder="Same as pick-up" className="pl-10 transition-all focus:scale-[1.02]" />
                     </div>
                 </div>
             )}
