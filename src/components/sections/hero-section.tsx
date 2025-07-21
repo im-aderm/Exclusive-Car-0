@@ -31,10 +31,10 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
       </motion.div>
       
-      <div className="relative z-10 flex flex-col items-center justify-center h-full p-4">
-          <div className="w-full px-4 lg:max-w-7xl">
-              <CarSearchForm />
-          </div>
+      <div className="relative z-10 flex h-full w-full flex-col items-center justify-end px-4 pb-12 sm:pb-24">
+        <div className="w-full lg:max-w-7xl">
+          <CarSearchForm />
+        </div>
       </div>
     </section>
   )
