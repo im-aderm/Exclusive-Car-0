@@ -9,12 +9,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Button } from './ui/button'
 import { Label } from './ui/label'
 import { MapPin, Calendar, Car, Search } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports Car"];
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
-        <div className={`grid grid-cols-1 md:grid-cols-3 ${isOneWay ? 'lg:grid-cols-4' : 'lg:grid-cols-6'} gap-4 items-end`}>
+        <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-4 items-end", isOneWay ? "lg:grid-cols-5" : "lg:grid-cols-6")}>
             <div>
                 <Label htmlFor="pickup-loc">Pick-up Location</Label>
                 <div className="relative mt-1">
