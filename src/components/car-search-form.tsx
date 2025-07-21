@@ -15,7 +15,9 @@ const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports C
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
-        <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-4 items-end", isOneWay ? "lg:grid-cols-5" : "lg:grid-cols-6")}>
+        <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-4 items-end", 
+            isOneWay ? "lg:grid-cols-5" : "lg:grid-cols-6"
+        )}>
             <div className="relative">
                 <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input id="pickup-loc" placeholder="Pick-up Location" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
@@ -30,12 +32,12 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
 
             <div className="relative">
                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input id="pickup-date" type="datetime-local" placeholder="Pick-up Date & Time" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" defaultValue={new Date().toISOString().slice(0, 16)} />
+                <Input id="pickup-date" type="datetime-local" placeholder="Pick-up Date & Time" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
             </div>
 
             <div className="relative">
                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input id="dropoff-date" type="datetime-local" placeholder="Drop-off Date & Time" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16)} />
+                <Input id="dropoff-date" type="datetime-local" placeholder="Drop-off Date & Time" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
             </div>
             
             <div>
