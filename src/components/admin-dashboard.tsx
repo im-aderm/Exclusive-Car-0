@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -7,15 +8,11 @@ import { AdminBookingList } from "./admin-booking-list";
 export function AdminDashboard() {
   return (
     <Tabs defaultValue="cars">
-      <TabsList className="grid w-full grid-cols-2 md:w-[400px]">
+      <TabsList className="grid w-full grid-cols-1 md:w-[200px]">
         <TabsTrigger value="cars">Cars</TabsTrigger>
-        <TabsTrigger value="bookings">Bookings</TabsTrigger>
       </TabsList>
       <TabsContent value="cars">
         <AdminCarList />
-      </TabsContent>
-      <TabsContent value="bookings">
-        <AdminBookingList />
       </TabsContent>
     </Tabs>
   );

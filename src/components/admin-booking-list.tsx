@@ -1,6 +1,8 @@
+
 "use client";
 
-import { bookings } from "@/lib/data";
+import React, { useState } from 'react';
+import { bookings as initialBookings } from "@/lib/data";
 import {
   Table,
   TableBody,
@@ -9,14 +11,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "./ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "./ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { format } from "date-fns";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
+import { Booking } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
 
 export function AdminBookingList() {
+  const [bookings, setBookings] = useState<Booking[]>(initialBookings);
+  const { toast } = useToast();
     
   const statusColors: { [key: string]: string } = {
     Confirmed: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
@@ -26,10 +31,23 @@ export function AdminBookingList() {
     Cancelled: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
   };
 
+  const handleStatusChange = (bookingId: string, newStatus: Booking['status']) => {
+    // In a real app, this would be an API call to your backend.
+    setBookings(prevBookings => 
+      prevBookings.map(booking => 
+        booking.id === bookingId ? { ...booking, status: newStatus } : booking
+      )
+    );
+    toast({
+        title: "Status Updated",
+        description: `Booking ${bookingId} has been updated to "${newStatus}".`
+    })
+  };
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Manage Bookings</CardTitle>
+        <CardTitle>All Bookings</CardTitle>
         <CardDescription>
           View and update the status of all reservations.
         </CardDescription>
@@ -52,10 +70,13 @@ export function AdminBookingList() {
                 <TableCell>{booking.user?.name}</TableCell>
                 <TableCell>{`${format(booking.startDate, "MMM d")} - ${format(booking.endDate, "MMM d, yyyy")}`}</TableCell>
                 <TableCell>
-                  <Select defaultValue={booking.status}>
-                    <SelectTrigger className="w-36 h-8">
-                      <SelectValue>
-                        <Badge className={cn("text-xs", statusColors[booking.status])}>
+                  <Select 
+                    defaultValue={booking.status}
+                    onValueChange={(newStatus: Booking['status']) => handleStatusChange(booking.id, newStatus)}
+                  >
+                    <SelectTrigger className="w-36 h-8 focus:ring-0">
+                      <SelectValue asChild>
+                         <Badge className={cn("text-xs font-semibold", statusColors[booking.status])}>
                            {booking.status}
                         </Badge>
                       </SelectValue>
