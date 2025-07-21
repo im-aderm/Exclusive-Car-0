@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   BookMarked,
   User,
-  Settings,
   ShieldCheck,
   CreditCard,
   Heart,
