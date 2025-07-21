@@ -17,6 +17,7 @@ import { format } from "date-fns";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 
 export function DriverDashboard() {
   // In a real app, you'd filter bookings for the currently logged-in driver
@@ -32,13 +33,27 @@ export function DriverDashboard() {
     Cancelled: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
   };
 
+  const renderLocationLink = (location: any) => {
+    if (!location || !location.lat || !location.lng) return <TableCell>N/A</TableCell>;
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`;
+    return (
+      <TableCell>
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline hover:text-primary transition-colors">
+          <MapPin className="w-4 h-4 shrink-0" />
+          <span className="truncate">{location.address.split(',')[0]}</span>
+        </a>
+      </TableCell>
+    )
+  }
+
   const renderJobTable = (jobs: typeof bookings) => (
      <Table>
       <TableHeader>
         <TableRow>
           <TableHead>Car</TableHead>
           <TableHead>Customer</TableHead>
-          <TableHead>Dates</TableHead>
+          <TableHead>Pick-up</TableHead>
+          <TableHead>Drop-off</TableHead>
           <TableHead>Status</TableHead>
           <TableHead className="text-right">Actions</TableHead>
         </TableRow>
@@ -48,7 +63,8 @@ export function DriverDashboard() {
           <TableRow key={booking.id}>
             <TableCell className="font-medium">{booking.car?.name}</TableCell>
             <TableCell>{booking.user?.name}</TableCell>
-            <TableCell>{`${format(booking.startDate, "MMM d")} - ${format(booking.endDate, "MMM d, yyyy")}`}</TableCell>
+            {renderLocationLink(booking.pickupLocation)}
+            {renderLocationLink(booking.dropoffLocation)}
             <TableCell>
               <Badge className={cn("text-xs", statusColors[booking.status])}>
                 {booking.status}
@@ -62,7 +78,7 @@ export function DriverDashboard() {
           </TableRow>
         )) : (
           <TableRow>
-            <TableCell colSpan={5} className="text-center h-24">No jobs found.</TableCell>
+            <TableCell colSpan={6} className="text-center h-24">No jobs found.</TableCell>
           </TableRow>
         )}
       </TableBody>

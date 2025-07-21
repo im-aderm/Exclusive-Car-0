@@ -18,6 +18,7 @@ import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
 import { Booking } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import { MapPin } from 'lucide-react';
 
 export function AdminBookingList() {
   const [bookings, setBookings] = useState<Booking[]>(initialBookings);
@@ -58,6 +59,7 @@ export function AdminBookingList() {
             <TableRow>
               <TableHead>Car</TableHead>
               <TableHead>Customer</TableHead>
+              <TableHead>Location</TableHead>
               <TableHead>Dates</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">Total Price</TableHead>
@@ -68,6 +70,7 @@ export function AdminBookingList() {
               <TableRow key={booking.id}>
                 <TableCell className="font-medium">{booking.car?.name}</TableCell>
                 <TableCell>{booking.user?.name}</TableCell>
+                <TableCell>{booking.pickupLocation?.address.split(',')[0]}</TableCell>
                 <TableCell>{`${format(booking.startDate, "MMM d")} - ${format(booking.endDate, "MMM d, yyyy")}`}</TableCell>
                 <TableCell>
                   <Select 

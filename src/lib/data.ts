@@ -140,6 +140,8 @@ export const bookings: Booking[] = [
     createdAt: new Date('2024-07-20'),
     car: cars.find(c => c.id === '2'), 
     user: { name: mockUsers[0].name, email: mockUsers[0].email },
+    pickupLocation: { address: 'Los Angeles International Airport (LAX), CA, USA', lat: 33.9416, lng: -118.4085 },
+    dropoffLocation: { address: 'Hollywood, Los Angeles, CA, USA', lat: 34.0928, lng: -118.3287 },
   },
   {
     id: 'b2',
@@ -153,6 +155,8 @@ export const bookings: Booking[] = [
     createdAt: new Date('2024-07-25'),
     car: cars.find(c => c.id === '3'),
     user: { name: mockUsers[1].name, email: mockUsers[1].email },
+    pickupLocation: { address: 'Denver International Airport (DEN), CO, USA', lat: 39.8561, lng: -104.6737 },
+    dropoffLocation: { address: 'Vail, CO, USA', lat: 39.6403, lng: -106.3742 },
   },
   {
     id: 'b3',
@@ -166,7 +170,7 @@ export const bookings: Booking[] = [
     createdAt: new Date(),
     car: cars.find(c => c.id === '1'),
     user: { name: mockUsers[0].name, email: mockUsers[0].email },
+    pickupLocation: { address: 'SFO, San Francisco, CA, USA', lat: 37.6213, lng: -122.3790 },
+    dropoffLocation: { address: 'Palo Alto, CA, USA', lat: 37.4419, lng: -122.1430 },
   },
 ];
-
-    

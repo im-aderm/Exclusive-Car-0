@@ -4,19 +4,22 @@
 import React from 'react'
 import { Card, CardContent } from './ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
-import { Input } from './ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select'
 import { Button } from './ui/button'
-import { MapPin, Car, Search } from 'lucide-react'
+import { Car, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DateTimePicker } from './date-time-picker'
 import { addHours } from 'date-fns'
+import { LocationAutocomplete } from './location-autocomplete'
 
 const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports Car"];
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
     const [pickupDate, setPickupDate] = React.useState<Date | undefined>(undefined);
     const [dropoffDate, setDropoffDate] = React.useState<Date | undefined>(undefined);
+    const [pickupLocation, setPickupLocation] = React.useState(null);
+    const [dropoffLocation, setDropoffLocation] = React.useState(null);
+
 
     React.useEffect(() => {
         const now = new Date();
@@ -30,22 +33,19 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
 
     return (
         <div className="space-y-4">
-            <div className={cn("grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 items-end")}>
-                <div className="relative">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                    <Input id="pickup-loc" placeholder="Pick-up Location" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
-                </div>
-                
+            <div className={cn(
+                "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 items-end",
+                isOneWay && "lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]" // Custom grid for one-way on LG
+            )}>
+                <LocationAutocomplete onLocationSelect={setPickupLocation} placeholder="Pick-up Location" />
+
                 {!isOneWay && (
-                     <div className="relative">
-                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                        <Input id="dropoff-loc" placeholder="Drop-off Location" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
-                    </div>
+                    <LocationAutocomplete onLocationSelect={setDropoffLocation} placeholder="Drop-off Location" />
                 )}
 
-                <DateTimePicker date={pickupDate} setDate={setPickupDate} placeholder="Pick-up Date & Time" />
+                <DateTimePicker date={pickupDate} setDate={setPickupDate} />
 
-                <DateTimePicker date={dropoffDate} setDate={setDropoffDate} placeholder="Drop-off Date & Time" />
+                <DateTimePicker date={dropoffDate} setDate={setDropoffDate} />
                 
                 <div className="lg:col-span-1">
                     <Select>
@@ -61,7 +61,10 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
                     </Select>
                 </div>
                 
-                 <div className={cn("md:col-span-1", isOneWay ? "lg:col-span-2" : "lg:col-span-1")}>
+                 <div className={cn(
+                    "md:col-span-3 lg:col-span-1",
+                    isOneWay && "md:col-span-1"
+                )}>
                     <Button size="lg" className="w-full transition-transform hover:scale-105">
                         <Search className="mr-2 h-4 w-4" />
                         Find Cars

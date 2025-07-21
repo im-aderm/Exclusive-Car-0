@@ -1,7 +1,14 @@
+export interface Location {
+  address: string;
+  lat: number;
+  lng: number;
+  placeId?: string;
+}
+
 export interface Car {
   id: string;
   name: string;
-  type: 'SUV' | 'Sedan' | 'Hatchback' | 'Convertible' | 'Truck';
+  type: 'SUV' | 'Sedan' | 'Hatchback' | 'Convertible' | 'Truck' | 'Sports Car';
   pricePerDay: number;
   location: string;
   images: string[];
@@ -41,6 +48,8 @@ export interface Booking {
   totalPrice: number;
   status: 'Confirmed' | 'Pending' | 'Completed' | 'Cancelled' | 'In Progress';
   createdAt: Date;
+  pickupLocation?: Location;
+  dropoffLocation?: Location;
 
   // For convenience, we can still hold the denormalized data
   // for easier display in the UI without extra lookups.
