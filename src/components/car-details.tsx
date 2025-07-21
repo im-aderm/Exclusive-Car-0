@@ -111,8 +111,8 @@ export function CarDetails({ car }: { car: Car }) {
     bookings.push(newBooking);
 
     toast({
-      title: "Booking Successful!",
-      description: `You have booked the ${car.name}.`,
+      title: "Booking Created!",
+      description: `Please proceed to payment to finalize your booking for the ${car.name}.`,
     });
     router.push(`/bookings/${newBookingId}`);
   };
