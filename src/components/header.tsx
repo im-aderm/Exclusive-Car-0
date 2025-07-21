@@ -123,8 +123,8 @@ export function Header() {
                   <DropdownMenuContent align="end">
                     <DropdownMenuLabel>{user.displayName || 'My Account'}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild><Link href="/profile">Profile</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/bookings">My Bookings</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/dashboard/bookings">My Bookings</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/driver">Driver</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/admin">Admin</Link></DropdownMenuItem>
                     <DropdownMenuSeparator />
@@ -171,8 +171,8 @@ export function Header() {
                               </Avatar>
                               <div className="font-medium">{user.displayName}</div>
                           </div>
-                          <SheetClose asChild><Link href="/profile">Profile</Link></SheetClose>
-                          <SheetClose asChild><Link href="/bookings">My Bookings</Link></SheetClose>
+                          <SheetClose asChild><Link href="/dashboard">Dashboard</Link></SheetClose>
+                          <SheetClose asChild><Link href="/dashboard/bookings">My Bookings</Link></SheetClose>
                           <SheetClose asChild><Link href="/driver">Driver Dashboard</Link></SheetClose>
                           <SheetClose asChild><Link href="/admin">Admin Dashboard</Link></SheetClose>
                           <Button onClick={handleLogout} className="mt-4">Log out</Button>
