@@ -31,8 +31,8 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
       </motion.div>
       
-      <div className="relative z-10 flex h-full w-full flex-col items-center md:items-start justify-end p-4 pb-12 sm:p-8 sm:pb-24 lg:p-12">
-        <div className="w-full md:w-1/3 lg:w-full lg:max-w-7xl">
+      <div className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 pb-12 sm:p-8 sm:pb-24 lg:p-12">
+        <div className="w-full md:w-[calc(50%-1rem)] lg:max-w-7xl">
           <CarSearchForm />
         </div>
       </div>
