@@ -1,9 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { Car, LogOut, ShieldCheck, Wrench, LayoutDashboard, Menu, X, ShoppingCart, HomeIcon, Info, ConciergeBell, Phone, HelpCircle } from "lucide-react";
+import { Car, LogOut, ShieldCheck, Wrench, LayoutDashboard, Menu, X, ShoppingCart, HomeIcon, Info, ConciergeBell, Phone, HelpCircle, Moon, Sun } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,11 +18,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
-import { cn, getInitials } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { getInitials } from "@/lib/utils";
+import { useTheme } from "next-themes";
 
 
 export function Header() {
   const { currentUser, userProfile, signOut, loading } = useAuth();
+  const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -76,6 +80,15 @@ export function Header() {
 
             {/* Right: Actions */}
             <div className="hidden md:flex flex-1 justify-end items-center gap-2">
+               <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              >
+                <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                <span className="sr-only">Toggle theme</span>
+              </Button>
               <Button size="icon" asChild>
                   <Link href="/bookings">
                       <ShoppingCart />
@@ -166,6 +179,17 @@ export function Header() {
                          </SheetClose>
                       ))}
                     </nav>
+                     <div className="mt-4 pt-4 border-t">
+                      <Button
+                        variant="ghost"
+                        className="w-full justify-start text-lg font-medium"
+                        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                      >
+                        <Sun className="h-5 w-5 mr-3 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                        <Moon className="absolute h-5 w-5 mr-3 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                        Toggle Theme
+                      </Button>
+                    </div>
                     <div className="mt-auto">
                       {currentUser ? (
                         <div className="flex flex-col gap-2">
