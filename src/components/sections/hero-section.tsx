@@ -25,14 +25,14 @@ export function HeroSection() {
           alt="A luxury car driving on a scenic road"
           data-ai-hint="scenic road car"
           fill
-          className="object-cover saturate-150 animate-ken-burns"
+          className="object-cover saturate-150"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
       </motion.div>
       
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 pb-12 sm:p-8 sm:pb-24 lg:p-12">
-        <div className="w-full lg:max-w-7xl">
+        <div className="w-full md:w-[85%]">
           <CarSearchForm />
         </div>
       </div>

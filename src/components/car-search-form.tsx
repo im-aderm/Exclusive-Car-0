@@ -14,47 +14,49 @@ const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports C
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
-        <div className="grid grid-cols-1 lg:flex lg:flex-row lg:items-end gap-2 space-y-4 lg:space-y-0">
-            <div className="flex-1">
+        <div className={`grid grid-cols-1 md:grid-cols-3 gap-4`}>
+            <div>
                 <Label htmlFor="pickup-loc">Pick-up Location</Label>
-                <div className="relative">
+                <div className="relative mt-1">
                     <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input id="pickup-loc" placeholder="Enter a city or airport" className="pl-10" />
                 </div>
             </div>
             
             {isOneWay && (
-                <div className="flex-1">
+                 <div>
                     <Label htmlFor="dropoff-loc">Drop-off Location</Label>
-                    <div className="relative">
+                    <div className="relative mt-1">
                         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Input id="dropoff-loc" placeholder="Enter a city or airport" className="pl-10" />
                     </div>
                 </div>
             )}
 
-            <div className="flex-1">
-                <Label htmlFor="pickup-date">Pick-up Date</Label>
-                <div className="relative">
+            <div>
+                <Label htmlFor="pickup-date">Pick-up Date & Time</Label>
+                <div className="relative mt-1">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input id="pickup-date" type="datetime-local" className="pl-10" defaultValue={new Date().toISOString().slice(0, 16)} />
                 </div>
             </div>
 
-            <div className="flex-1">
-                <Label htmlFor="dropoff-date">Drop-off Date</Label>
-                <div className="relative">
+            <div>
+                <Label htmlFor="dropoff-date">Drop-off Date & Time</Label>
+                <div className="relative mt-1">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input id="dropoff-date" type="datetime-local" className="pl-10" defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16)} />
                 </div>
             </div>
             
-            <div className="flex-1">
-                 <Label>Car Type</Label>
+            <div>
+                <Label>Car Type</Label>
                 <Select>
-                    <SelectTrigger>
-                        <Car className="mr-2 h-4 w-4 text-muted-foreground" />
+                    <SelectTrigger className="mt-1">
+                        <div className="flex items-center gap-2">
+                        <Car className="h-4 w-4 text-muted-foreground" />
                         <SelectValue placeholder="Any Type" />
+                        </div>
                     </SelectTrigger>
                     <SelectContent>
                         {carTypes.map(type => <SelectItem key={type} value={type.toLowerCase()}>{type}</SelectItem>)}
@@ -62,10 +64,13 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                 </Select>
             </div>
             
-            <Button size="lg" className="w-full lg:w-auto h-10">
-                <Search className="mr-2 h-4 w-4" />
-                Find
-            </Button>
+             <div className="md:col-start-3 md:justify-self-end">
+                <Label className="hidden md:block">&nbsp;</Label>
+                <Button size="lg" className="w-full mt-1">
+                    <Search className="mr-2 h-4 w-4" />
+                    Find Cars
+                </Button>
+            </div>
         </div>
     </div>
 );
@@ -73,7 +78,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
 
 export function CarSearchForm() {
   return (
-    <Card className="w-full mx-auto max-w-lg lg:max-w-7xl bg-background/80 backdrop-blur-md border shadow-2xl">
+    <Card className="w-full mx-auto bg-background/80 backdrop-blur-md border shadow-2xl">
         <CardContent className="p-4 sm:p-6">
             <Tabs defaultValue="round-trip">
                 <TabsList className="grid w-fit grid-cols-2">
