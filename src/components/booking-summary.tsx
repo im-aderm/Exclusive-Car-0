@@ -116,3 +116,5 @@ export function BookingSummary({ booking }: { booking: Booking }) {
     </motion.div>
   )
 }
+
+    

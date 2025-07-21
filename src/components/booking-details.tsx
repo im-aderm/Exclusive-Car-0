@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -210,3 +211,5 @@ export function BookingDetails({ booking }: { booking: Booking }) {
     </div>
   )
 }
+
+    

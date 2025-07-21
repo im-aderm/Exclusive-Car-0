@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -253,3 +254,5 @@ export function CarDetails({ car }: { car: Car }) {
     </div>
   );
 }
+
+    

@@ -1,3 +1,4 @@
+
 import { Car, Booking, User, Review } from './types';
 
 const reviews: Review[] = [
@@ -167,3 +168,5 @@ export const bookings: Booking[] = [
     user: { name: mockUsers[0].name, email: mockUsers[0].email },
   },
 ];
+
+    
