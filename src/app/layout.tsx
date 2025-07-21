@@ -4,7 +4,6 @@ import { Toaster } from "@/components/ui/toaster"
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
-import { Topbar } from '@/components/topbar';
 
 export const metadata: Metadata = {
   title: 'AutoPilot',
@@ -32,9 +31,8 @@ export default function RootLayout({
           disableTransitionOnChange
         >
               <div className="flex flex-col min-h-screen">
-                <Topbar />
                 <Header />
-                <main className="flex-grow pt-28">
+                <main className="flex-grow pt-16">
                   {children}
                 </main>
                 <Footer />

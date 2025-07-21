@@ -11,10 +11,29 @@ import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Logo } from './logo';
-import { Menu, X, Sun, Moon, ShoppingCart } from 'lucide-react';
+import { Menu, X, Sun, Moon, ShoppingCart, ArrowRight } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from './ui/sheet';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
+
+function Topbar({ isVisible }: { isVisible: boolean }) {
+  return (
+    <div className={cn(
+      "bg-foreground text-background py-2 transition-transform duration-300 ease-in-out",
+      !isVisible && "-translate-y-full"
+    )}>
+      <div className="container flex items-center justify-center text-center">
+        <p className="text-sm font-medium">
+          Summer Sale! Get <span className="text-primary font-bold">15% off</span> on all SUV rentals this month.
+          <Link href="/#car-filters" className="inline-flex items-center ml-2 underline hover:no-underline">
+            Book Now <ArrowRight className="w-4 h-4 ml-1" />
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
 
 export function Header() {
   const [user, setUser] = useState<User | null>(null);
@@ -28,6 +47,7 @@ export function Header() {
       setIsScrolled(window.scrollY > 10);
     };
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Call on mount to set initial state
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -72,11 +92,10 @@ export function Header() {
   ];
 
   return (
-    <header className={cn(
-      "fixed top-0 inset-x-0 z-50 transition-all duration-300"
-    )}>
+    <header className="fixed top-0 inset-x-0 z-50">
+       <Topbar isVisible={!isScrolled} />
       <div className={cn(
-        "relative flex h-16 items-center transition-all duration-300 container",
+        "relative flex h-16 items-center transition-colors duration-300",
         isScrolled ? "bg-background/80 backdrop-blur-sm border-b" : "bg-transparent"
       )}>
         <div className="container flex items-center">
