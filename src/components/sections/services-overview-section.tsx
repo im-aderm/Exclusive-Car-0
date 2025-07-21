@@ -33,9 +33,9 @@ const cardVariants = {
 
 export function ServicesOverviewSection() {
     return (
-        <section className="bg-foreground text-background">
-            <div className="container py-12 md:py-20">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:divide-x md:divide-gray-700">
+        <section className="bg-secondary">
+            <div className="container py-12 md:py-16">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:divide-x md:divide-border">
                     {services.map((service, index) => (
                         <motion.div 
                             key={service.title}
@@ -46,7 +46,7 @@ export function ServicesOverviewSection() {
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.5 }}
                         >
-                            <h3 className="text-2xl font-semibold mb-2 text-white">{service.title}</h3>
+                            <h3 className="text-2xl font-semibold mb-2">{service.title}</h3>
                             <p className="text-muted-foreground">{service.description}</p>
                         </motion.div>
                     ))}
