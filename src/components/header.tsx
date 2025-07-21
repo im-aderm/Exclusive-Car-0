@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { Car, LogOut, ShieldCheck, Wrench, LayoutDashboard, Menu, X, ShoppingCart, HomeIcon, Info, ConciergeBell, Phone, HelpCircle, Moon, Sun } from "lucide-react";
+import { Car, LogOut, ShieldCheck, Wrench, LayoutDashboard, Menu, X, ShoppingCart, Sun, Moon } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,7 +17,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { usePathname } from "next/navigation";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { getInitials } from "@/lib/utils";
 import { useTheme } from "next-themes";
@@ -28,6 +28,16 @@ export function Header() {
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
 
   // This check prevents header rendering on full-screen auth pages and dashboards.
   const isAuthPage = pathname === '/login' || pathname === '/signup' || pathname === '/forgot-password';
@@ -55,7 +65,8 @@ export function Header() {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <div className={cn(
-        "relative flex h-16 items-center transition-colors duration-300 bg-background/80 backdrop-blur-sm border-b"
+        "relative flex h-16 items-center transition-colors duration-300",
+        isScrolled && "bg-background/80 backdrop-blur-sm border-b"
       )}>
         <div className="container flex items-center">
             {/* Left: Logo */}
@@ -111,7 +122,7 @@ export function Header() {
                     <DropdownMenuLabel>{userProfile.displayName || 'My Account'}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
                      <DropdownMenuGroup>
-                        {(userProfile.role === 'client' || userProfile.role === 'admin') && (
+                        {(userProfile.role === 'user' || userProfile.role === 'admin') && (
                         <Link href="/dashboard" passHref>
                             <DropdownMenuItem className="cursor-pointer">
                             <LayoutDashboard className="mr-2 h-4 w-4" />

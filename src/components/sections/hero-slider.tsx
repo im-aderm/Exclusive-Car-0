@@ -79,7 +79,7 @@ export const HeroSlider = () => {
   }, [emblaApi, onSelect, onScroll])
 
   return (
-    <section className="relative w-full h-[calc(100vh-52px)] overflow-hidden" ref={emblaRef}>
+    <section className="relative w-full h-screen overflow-hidden" ref={emblaRef}>
       <div className="flex h-full">
         {slides.map((slide, index) => (
           <div className="relative flex-[0_0_100%] h-full" key={index}>
