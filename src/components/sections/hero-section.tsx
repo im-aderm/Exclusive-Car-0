@@ -1,6 +1,6 @@
 "use client"
 
-import { CarFilters } from "@/components/car-filters";
+import { CarSearchForm } from "@/components/car-search-form";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
@@ -33,19 +33,19 @@ export function HeroSection() {
       
       <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 pt-16">
           <motion.div
-          style={{ y: textY }}
-          className="flex flex-col items-center text-center"
+            style={{ y: textY }}
+            className="flex flex-col items-center text-center mb-8"
           >
-              <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl text-shadow-lg">
                   Drive Your Next Adventure
               </h1>
-              <p className="mt-6 text-lg max-w-2xl text-muted-foreground">
+              <p className="mt-6 text-lg max-w-2xl text-white/90 text-shadow">
                   Experience the freedom of the open road with our premium selection of rental cars. Seamless booking, exceptional service.
               </p>
           </motion.div>
 
-          <div className="absolute bottom-10 w-full max-w-5xl px-4">
-              <CarFilters />
+          <div className="w-full px-4">
+              <CarSearchForm />
           </div>
       </div>
     </section>
