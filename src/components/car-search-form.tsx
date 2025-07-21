@@ -20,16 +20,17 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
 
     React.useEffect(() => {
         const now = new Date();
-        setPickupDate(now);
-        setDropoffDate(addHours(now, 4));
+        const initialPickup = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours());
+        const initialDropoff = addHours(initialPickup, 4);
+
+        setPickupDate(initialPickup);
+        setDropoffDate(initialDropoff);
     }, []);
 
 
     return (
         <div className="space-y-4">
-            <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-4 items-end", 
-                isOneWay ? "lg:grid-cols-4" : "lg:grid-cols-5"
-            )}>
+            <div className={cn("grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 items-end")}>
                 <div className="relative">
                     <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
                     <Input id="pickup-loc" placeholder="Pick-up Location" className="pl-10 transition-all focus:scale-[1.02] hover:scale-[1.01]" />
@@ -42,9 +43,9 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
                     </div>
                 )}
 
-                <DateTimePicker date={pickupDate} setDate={setPickupDate} />
+                <DateTimePicker date={pickupDate} setDate={setPickupDate} placeholder="Pick-up Date & Time" />
 
-                <DateTimePicker date={dropoffDate} setDate={setDropoffDate} />
+                <DateTimePicker date={dropoffDate} setDate={setDropoffDate} placeholder="Drop-off Date & Time" />
                 
                 <div className="lg:col-span-1">
                     <Select>
@@ -60,7 +61,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
                     </Select>
                 </div>
                 
-                 <div className="md:col-span-2 lg:col-span-1">
+                 <div className={cn("md:col-span-1", isOneWay ? "lg:col-span-2" : "lg:col-span-1")}>
                     <Button size="lg" className="w-full transition-transform hover:scale-105">
                         <Search className="mr-2 h-4 w-4" />
                         Find Cars
