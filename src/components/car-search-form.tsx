@@ -15,12 +15,19 @@ import { addHours } from 'date-fns'
 const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports Car"];
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
-    const [pickupDate, setPickupDate] = React.useState<Date | undefined>(new Date());
-    const [dropoffDate, setDropoffDate] = React.useState<Date | undefined>(addHours(new Date(), 4));
+    const [pickupDate, setPickupDate] = React.useState<Date | undefined>(undefined);
+    const [dropoffDate, setDropoffDate] = React.useState<Date | undefined>(undefined);
+
+    React.useEffect(() => {
+        const now = new Date();
+        setPickupDate(now);
+        setDropoffDate(addHours(now, 4));
+    }, []);
+
 
     return (
         <div className="space-y-4">
-            <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-4 items-end", 
+            <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-4 items-end", 
                 isOneWay ? "lg:grid-cols-4" : "lg:grid-cols-5"
             )}>
                 <div className="relative">
