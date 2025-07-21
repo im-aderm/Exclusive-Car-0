@@ -8,24 +8,9 @@ import { Input } from './ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select'
 import { Button } from './ui/button'
 import { Label } from './ui/label'
-import { MapPin, Calendar, Car, Search, ChevronDown, SlidersHorizontal } from 'lucide-react'
-import { Slider } from './ui/slider'
-import { Checkbox } from './ui/checkbox'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
+import { MapPin, Calendar, Car, Search } from 'lucide-react'
 
-const locations = [
-  "San Francisco, CA", "Los Angeles, CA", "New York, NY", "Denver, CO", 
-  "Miami, FL", "Chicago, IL", "Austin, TX", "Seattle, WA", "Boston, MA", "Atlanta, GA"
-];
 const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports Car"];
-const features = [
-    { id: "gps", label: "GPS Navigation" },
-    { id: "babySeat", label: "Baby Seat" },
-    { id: "bluetooth", label: "Bluetooth" },
-    { id: "ac", label: "Air Conditioning" },
-    { id: "sunroof", label: "Sunroof" },
-    { id: "allWheelDrive", label: "All-Wheel Drive" }
-];
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
@@ -82,39 +67,6 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                 Find
             </Button>
         </div>
-
-        <Collapsible>
-            <CollapsibleTrigger asChild>
-                <Button variant="link" className="p-0 text-primary">
-                    <SlidersHorizontal className="mr-2 h-4 w-4" />
-                    Advanced Filters
-                    <ChevronDown className="ml-1 h-4 w-4" />
-                </Button>
-            </CollapsibleTrigger>
-            <CollapsibleContent className="space-y-6 pt-4">
-                <div>
-                    <Label>Price Range ($/day)</Label>
-                    <Slider defaultValue={[50, 250]} max={500} step={10} className="mt-2" />
-                    <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                        <span>$0</span>
-                        <span>$500</span>
-                    </div>
-                </div>
-                <div>
-                    <Label>Features</Label>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mt-2">
-                        {features.map(feature => (
-                            <div key={feature.id} className="flex items-center space-x-2">
-                                <Checkbox id={feature.id} />
-                                <label htmlFor={feature.id} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                                    {feature.label}
-                                </label>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </CollapsibleContent>
-        </Collapsible>
     </div>
 );
 
