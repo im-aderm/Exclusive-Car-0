@@ -14,12 +14,12 @@ const carTypes = ["SUV", "Sedan", "Hatchback", "Convertible", "Truck", "Sports C
 
 const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
     <div className="space-y-4">
-        <div className={`grid grid-cols-1 md:grid-cols-3 gap-4`}>
+        <div className={`grid grid-cols-1 md:grid-cols-3 ${isOneWay ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4 items-end`}>
             <div>
                 <Label htmlFor="pickup-loc">Pick-up Location</Label>
                 <div className="relative mt-1">
                     <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="pickup-loc" placeholder="Enter a city or airport" className="pl-10" />
+                    <Input id="pickup-loc" placeholder="Enter a city or airport" className="pl-10 transition-all focus:scale-[1.02]" />
                 </div>
             </div>
             
@@ -28,7 +28,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                     <Label htmlFor="dropoff-loc">Drop-off Location</Label>
                     <div className="relative mt-1">
                         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input id="dropoff-loc" placeholder="Enter a city or airport" className="pl-10" />
+                        <Input id="dropoff-loc" placeholder="Enter a city or airport" className="pl-10 transition-all focus:scale-[1.02]" />
                     </div>
                 </div>
             )}
@@ -37,7 +37,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                 <Label htmlFor="pickup-date">Pick-up Date & Time</Label>
                 <div className="relative mt-1">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="pickup-date" type="datetime-local" className="pl-10" defaultValue={new Date().toISOString().slice(0, 16)} />
+                    <Input id="pickup-date" type="datetime-local" className="pl-10 transition-all focus:scale-[1.02]" defaultValue={new Date().toISOString().slice(0, 16)} />
                 </div>
             </div>
 
@@ -45,14 +45,14 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                 <Label htmlFor="dropoff-date">Drop-off Date & Time</Label>
                 <div className="relative mt-1">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="dropoff-date" type="datetime-local" className="pl-10" defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16)} />
+                    <Input id="dropoff-date" type="datetime-local" className="pl-10 transition-all focus:scale-[1.02]" defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16)} />
                 </div>
             </div>
             
             <div>
                 <Label>Car Type</Label>
                 <Select>
-                    <SelectTrigger className="mt-1">
+                    <SelectTrigger className="mt-1 transition-all focus:scale-[1.02]">
                         <div className="flex items-center gap-2">
                         <Car className="h-4 w-4 text-muted-foreground" />
                         <SelectValue placeholder="Any Type" />
@@ -64,9 +64,8 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => (
                 </Select>
             </div>
             
-             <div className="md:col-start-3 md:justify-self-end">
-                <Label className="hidden md:block">&nbsp;</Label>
-                <Button size="lg" className="w-full mt-1">
+             <div className="lg:col-span-1">
+                <Button size="lg" className="w-full transition-transform hover:scale-105">
                     <Search className="mr-2 h-4 w-4" />
                     Find Cars
                 </Button>
