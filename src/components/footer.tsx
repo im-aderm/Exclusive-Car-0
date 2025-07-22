@@ -6,12 +6,19 @@ import Link from 'next/link';
 import { Logo } from './logo';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
+import { motion } from 'framer-motion';
 
 export function Footer() {
   return (
-    <footer className="relative -mt-5">
+    <motion.footer 
+        className="relative -mt-5"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-         <div className="bg-background border rounded-lg shadow-lg">
+         <div className="bg-background/80 backdrop-blur-lg border rounded-lg shadow-lg">
             <div className="py-12 px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 
@@ -78,6 +85,6 @@ export function Footer() {
             </div>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
