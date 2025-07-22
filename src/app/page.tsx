@@ -18,8 +18,8 @@ export default function Home() {
         <FeaturedCarsSection />
       </div>
       <CtaSection />
+      <HowItWorksSection />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24 py-16">
-        <HowItWorksSection />
         <TestimonialsSection />
       </div>
     </div>
