@@ -132,8 +132,8 @@ export function Header() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="relative">
                 {/* Top Bar */}
-                 <div className="absolute right-0 top-0 w-1/4">
-                    <div className="rounded-b-lg bg-primary text-primary-foreground">
+                 <div className="absolute right-[30px] top-[-35px] max-w-1/4">
+                    <div className="rounded-b-lg bg-secondary text-primary">
                         <div className="px-4 h-10 flex items-center justify-end">
                             <div className="flex items-center gap-4 text-sm font-medium">
                                 <Link href="/vendor/register" className="hidden lg:block hover:underline text-xs">
@@ -146,7 +146,7 @@ export function Header() {
                 </div>
 
                 {/* Main Navigation */}
-                <div className="relative flex h-16 items-center bg-card border rounded-lg mt-10 px-6 shadow-sm">
+                <div className="relative flex h-16 items-center bg-card border rounded-lg mt-8 px-6 shadow-sm">
                     {/* Left: Logo */}
                     <div className="flex-1 flex justify-start">
                         <Logo />
