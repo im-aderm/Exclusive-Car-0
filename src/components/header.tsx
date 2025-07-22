@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { getInitials } from "@/lib/utils";
 import { useTheme } from "next-themes";
 import { Logo } from "./logo";
+import { Separator } from "./ui/separator";
 
 
 export function Header() {
@@ -29,10 +30,19 @@ export function Header() {
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  // This check prevents header rendering on full-screen auth pages and dashboards.
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+
   const isAuthPage = pathname === '/login' || pathname === '/signup' || pathname === '/forgot-password';
-  const isDashboardPage = pathname.startsWith('/admin') || pathname.startsWith('/dashboard') || pathname.startsWith('/driver');
+  const isAdminDashboard = pathname.startsWith('/admin');
 
   const handleSignOut = async () => {
     await signOut();
@@ -50,7 +60,7 @@ export function Header() {
   ];
 
   if (isAuthPage) {
-    return null; // Don't render a header on auth or dashboard pages
+    return null;
   }
 
   const AuthNav = () => (
@@ -114,7 +124,7 @@ export function Header() {
     </div>
   )
 
-  if(isDashboardPage){
+  if(isAdminDashboard){
       return(
         <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <div className="container flex h-14 items-center">
@@ -127,26 +137,37 @@ export function Header() {
       )
   }
 
+  // This check prevents header rendering on full-screen auth pages and dashboards.
+  const isSpecialPage = pathname.startsWith('/dashboard') || pathname.startsWith('/driver');
+
   return (
-    <header className="fixed top-0 inset-x-0 z-50">
+    <header className={cn(
+      "fixed top-0 inset-x-0 z-50 transition-all duration-300",
+      isScrolled ? 'top-0' : 'top-8'
+    )}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative">
-                {/* Top Bar */}
-                 <div className="absolute right-[30px] top-[-35px] max-w-1/4">
-                    <div className="rounded-b-lg bg-secondary text-primary">
-                        <div className="px-4 h-10 flex items-center justify-end">
-                            <div className="flex items-center gap-4 text-sm font-medium">
-                                <Link href="/vendor/register" className="hidden lg:block hover:underline text-xs">
-                                    Register as a Vendor
-                                </Link>
-                                <div className="hidden md:block"><AuthNav /></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              {/* Top Bar */}
+              <div className={cn(
+                "h-10 flex items-center justify-end mb-2 transition-all duration-300",
+                isScrolled || isSpecialPage ? 'opacity-0 -translate-y-12' : 'opacity-100'
+              )}>
+                  <div className="bg-card/80 backdrop-blur-lg border rounded-lg px-4 h-full flex items-center">
+                      <div className="flex items-center gap-4 text-sm font-medium">
+                          <Link href="/vendor/register" className="hidden lg:block hover:text-primary transition-colors text-xs">
+                              Register as a Vendor
+                          </Link>
+                          <Separator orientation="vertical" className="h-4 bg-border/50 hidden lg:block" />
+                          <div className="hidden md:block"><AuthNav /></div>
+                      </div>
+                  </div>
+              </div>
+
 
                 {/* Main Navigation */}
-                <div className="relative flex h-16 items-center bg-card border rounded-lg mt-8 px-6 shadow-sm">
+                <div className={cn(
+                  "relative flex h-16 items-center px-6 transition-all duration-300",
+                  isScrolled || isSpecialPage ? 'bg-card/80 backdrop-blur-lg border rounded-lg shadow-md' : ''
+                )}>
                     {/* Left: Logo */}
                     <div className="flex-1 flex justify-start">
                         <Logo />
@@ -173,6 +194,7 @@ export function Header() {
                             <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                             <span className="sr-only">Toggle theme</span>
                         </Button>
+                        <div className="md:hidden"><AuthNav /></div>
                     </div>
 
                     {/* Mobile: Hamburger Menu */}
@@ -221,7 +243,6 @@ export function Header() {
                         </Sheet>
                     </div>
                 </div>
-            </div>
         </div>
     </header>
   );
