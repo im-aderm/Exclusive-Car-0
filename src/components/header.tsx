@@ -143,7 +143,7 @@ export function Header() {
   return (
     <header className={cn(
       "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-      isScrolled ? 'top-2.5' : 'top-2'
+      isScrolled ? 'top-2' : 'top-2'
     )}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               {/* Top Bar */}
