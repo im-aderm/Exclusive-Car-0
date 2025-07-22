@@ -1,6 +1,7 @@
 "use client"
 
 import { AboutSection } from "@/components/sections/about-section";
+import { CtaSection } from "@/components/sections/cta-section";
 import { FeaturedCarsSection } from "@/components/sections/featured-cars-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { HowItWorksSection } from "@/components/sections/how-it-works-section";
@@ -15,6 +16,9 @@ export default function Home() {
       <AboutSection />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24 py-16">
         <FeaturedCarsSection />
+      </div>
+      <CtaSection />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24 py-16">
         <HowItWorksSection />
         <TestimonialsSection />
       </div>
