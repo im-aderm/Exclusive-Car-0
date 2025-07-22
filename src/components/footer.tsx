@@ -11,7 +11,7 @@ import { motion } from 'framer-motion';
 export function Footer() {
   return (
     <motion.footer 
-        className="relative -mt-5"
+        className="relative -mt-5 mb-8"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
