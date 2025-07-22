@@ -1,45 +1,58 @@
 "use client"
 
-import { Calendar, Car as CarIcon, Search } from "lucide-react";
 import { motion } from "framer-motion";
 
-export function HowItWorksSection() {
-    const sectionVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  };
+const steps = [
+    {
+        title: "Find Your Car",
+        description: "Browse our diverse fleet to find the perfect vehicle for your needs."
+    },
+    {
+        title: "Book Your Dates",
+        description: "Select your rental period with our easy-to-use calendar and confirm."
+    },
+    {
+        title: "Pick Up & Drive",
+        description: "Pick up your car from the designated location and start your journey."
+    }
+];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.15,
+      duration: 0.5,
+      ease: "easeOut"
+    },
+  }),
+};
+
+
+export function HowItWorksSection() {
   return (
-    <motion.section
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      <h2 className="text-3xl font-bold tracking-tight text-center">Get on the Road in 3 Easy Steps</h2>
-      <div className="mt-12 grid md:grid-cols-3 gap-8 text-center">
-        <div className="flex flex-col items-center">
-          <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 border-2 border-primary/20 text-primary mb-4">
-            <Search className="h-8 w-8" />
-          </div>
-          <h3 className="text-xl font-semibold">1. Find Your Car</h3>
-          <p className="text-muted-foreground mt-2">Browse our diverse fleet to find the perfect vehicle for your needs.</p>
+    <section className="bg-secondary">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 className="text-3xl font-bold tracking-tight text-center mb-12">Get on the Road with Ease</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:divide-x md:divide-border">
+                {steps.map((step, index) => (
+                    <motion.div 
+                        key={step.title}
+                        className="text-center px-4"
+                        custom={index}
+                        variants={cardVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.5 }}
+                    >
+                        <h3 className="text-2xl font-semibold mb-2">{step.title}</h3>
+                        <p className="text-muted-foreground">{step.description}</p>
+                    </motion.div>
+                ))}
+            </div>
         </div>
-        <div className="flex flex-col items-center">
-          <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 border-2 border-primary/20 text-primary mb-4">
-            <Calendar className="h-8 w-8" />
-          </div>
-          <h3 className="text-xl font-semibold">2. Book Your Dates</h3>
-          <p className="text-muted-foreground mt-2">Select your rental period with our easy-to-use calendar and confirm.</p>
-        </div>
-        <div className="flex flex-col items-center">
-          <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 border-2 border-primary/20 text-primary mb-4">
-            <CarIcon className="h-8 w-8" />
-          </div>
-          <h3 className="text-xl font-semibold">3. Pick Up & Drive</h3>
-          <p className="text-muted-foreground mt-2">Pick up your car from the designated location and start your journey.</p>
-        </div>
-      </div>
-    </motion.section>
+    </section>
   );
 }
