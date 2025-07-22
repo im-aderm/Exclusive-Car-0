@@ -143,12 +143,12 @@ export function Header() {
   return (
     <header className={cn(
       "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-      isScrolled ? 'top-0' : 'top-8'
+      isScrolled ? 'top-2.5' : 'top-2'
     )}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               {/* Top Bar */}
               <div className={cn(
-                "h-10 flex items-center justify-end mb-2 transition-all duration-300",
+                "h-10 flex items-center justify-end transition-all duration-300",
                 isScrolled || isSpecialPage ? 'opacity-0 -translate-y-12' : 'opacity-100'
               )}>
                   <div className="bg-card/80 backdrop-blur-lg border rounded-lg px-4 h-full flex items-center">
