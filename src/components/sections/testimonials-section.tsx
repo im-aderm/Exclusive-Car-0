@@ -1,9 +1,13 @@
+
 "use client"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star } from "lucide-react";
+import { Star, ArrowLeft, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import * as React from "react"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Button } from "../ui/button";
 
 export function TestimonialsSection() {
   const testimonials = [
@@ -14,7 +18,12 @@ export function TestimonialsSection() {
 
   const sectionVariants = {
     hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut", staggerChildren: 0.2 } },
+  };
+  
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
@@ -23,29 +32,54 @@ export function TestimonialsSection() {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
+      className="grid md:grid-cols-2 gap-12 items-center"
     >
-      <h2 className="text-3xl font-bold tracking-tight text-center">What Our Customers Say</h2>
-      <div className="mt-12 grid lg:grid-cols-3 gap-8">
-        {testimonials.map((testimonial, index) => (
-          <Card key={index} className="bg-card">
-            <CardContent className="pt-6">
-              <div className="flex items-center mb-4">
-                <Avatar className="h-10 w-10 border">
-                  <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
-                  <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="ml-4">
-                  <p className="font-semibold">{testimonial.name}</p>
-                  <div className="flex items-center">
-                    {[...Array(testimonial.rating)].map((_, i) => <Star key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />)}
-                  </div>
+       <motion.div variants={itemVariants}>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">What Our Customers Say</h2>
+        <p className="text-muted-foreground">
+            We are trusted by thousands of clients. Here's what they have to say about their experience with us.
+        </p>
+       </motion.div>
+        <motion.div variants={itemVariants}>
+            <Carousel
+                opts={{
+                    align: "start",
+                    loop: true,
+                }}
+                className="w-full"
+            >
+                <CarouselContent>
+                    {testimonials.map((testimonial, index) => (
+                    <CarouselItem key={index}>
+                        <Card className="bg-card/80 border-border/50 backdrop-blur-sm">
+                            <CardContent className="pt-6">
+                                <p className="text-foreground/80 mb-6 text-lg">&quot;{testimonial.text}&quot;</p>
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center">
+                                        <Avatar className="h-10 w-10 border">
+                                        <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
+                                        <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                        <div className="ml-4">
+                                        <p className="font-semibold">{testimonial.name}</p>
+                                            <p className="text-sm text-muted-foreground">Regular Customer</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center">
+                                        {[...Array(testimonial.rating)].map((_, i) => <Star key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />)}
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </CarouselItem>
+                    ))}
+                </CarouselContent>
+                 <div className="flex items-center justify-end gap-2 mt-4">
+                    <CarouselPrevious />
+                    <CarouselNext />
                 </div>
-              </div>
-              <p className="text-muted-foreground">"{testimonial.text}"</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            </Carousel>
+        </motion.div>
     </motion.section>
   )
 }
