@@ -37,7 +37,7 @@ export function FeaturedCarsSection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-12 items-center">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 items-center">
             <motion.div 
                 className="md:col-span-1"
                 variants={itemVariants}
@@ -56,7 +56,7 @@ export function FeaturedCarsSection() {
                 </Button>
             </motion.div>
             <motion.div 
-                className="md:col-span-2"
+                className="md:col-span-1 lg:col-span-2"
                 variants={itemVariants}
             >
                  <Carousel
@@ -69,7 +69,7 @@ export function FeaturedCarsSection() {
                     >
                     <CarouselContent className="-ml-4">
                         {featuredCars.map((car) => (
-                        <CarouselItem key={car.id} className="md:basis-1/2 lg:basis-1/2 pl-4">
+                        <CarouselItem key={car.id} className="basis-full sm:basis-1/2 pl-4">
                             <motion.div
                                 whileHover={{ scale: 1.03, y: -5 }}
                                 transition={{ type: "spring", stiffness: 300 }}
