@@ -34,8 +34,10 @@ export interface User {
   uid: string;
   name: string;
   email: string;
-  role: 'user' | 'driver' | 'admin';
+  role: 'user' | 'driver' | 'admin' | 'vendor' | 'vendor_pending_approval';
   createdAt: Date;
+  photoURL?: string;
+  displayName?: string;
 }
 
 export interface Booking {

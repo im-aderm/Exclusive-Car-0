@@ -12,7 +12,8 @@ import {
   HelpCircle,
   BarChart,
   FileText,
-  DollarSign
+  DollarSign,
+  Store,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "../logo";
@@ -26,6 +27,7 @@ const navLinks = [
       { href: "/admin/cars", label: "Cars", icon: Car },
       { href: "/admin/bookings", label: "Bookings", icon: Calendar },
       { href: "/admin/users", label: "Users", icon: Users },
+      { href: "/admin/vendors", label: "Vendors", icon: Store },
     ],
   },
   {
