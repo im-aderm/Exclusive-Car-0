@@ -54,14 +54,14 @@ export function Header() {
   }
 
   const AuthNav = () => (
-     <div className="flex items-center gap-4">
+     <div className="flex items-center gap-2">
         {loading ? (
             <div className="h-8 w-20 bg-primary/80 rounded-full animate-pulse"></div>
         ) : currentUser && userProfile ? (
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                    <Avatar className="h-8 w-8">
+                    <Button variant="ghost" className="relative h-7 w-7 rounded-full">
+                    <Avatar className="h-7 w-7">
                         <AvatarImage src={userProfile.photoURL || `https://placehold.co/40x40.png`} alt={userProfile.displayName || 'User'} data-ai-hint="person avatar" />
                         <AvatarFallback>{getInitials(userProfile.displayName, userProfile.email)}</AvatarFallback>
                     </Avatar>
@@ -101,13 +101,13 @@ export function Header() {
                 </DropdownMenuContent>
             </DropdownMenu>
         ) : (
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="/login"><UserIcon /></Link>
+            <Button variant="ghost" size="icon" asChild className="h-7 w-7">
+                <Link href="/login"><UserIcon className="h-5 w-5"/></Link>
             </Button>
         )}
-        <Button variant="ghost" size="icon" asChild>
+        <Button variant="ghost" size="icon" asChild className="h-7 w-7">
             <Link href="/bookings">
-                <ShoppingCart />
+                <ShoppingCart className="h-5 w-5" />
                 <span className="sr-only">Booking Cart</span>
             </Link>
         </Button>
@@ -115,12 +115,12 @@ export function Header() {
   )
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50">
+    <header className="fixed top-[-3px] inset-x-0 z-50">
         {/* Top Bar */}
-        <div className="bg-primary text-primary-foreground">
+        <div className="absolute right-8 rounded bg-primary max-w-1/4 text-primary-foreground">
             <div className="container mx-auto px-4 h-10 flex items-center justify-end">
                 <div className="flex items-center gap-4 text-sm font-medium">
-                    <Link href="/vendor/register" className="hover:underline">
+                    <Link href="/vendor/register" className="hover:underline text-xs">
                         Register as a Vendor
                     </Link>
                     <div className="hidden md:block"><AuthNav /></div>
@@ -129,7 +129,7 @@ export function Header() {
         </div>
 
         {/* Main Navigation */}
-        <div className="container mx-auto px-4">
+        <div className="container mt-10  mx-auto px-4">
             <div className="relative flex h-16 items-center bg-card border rounded-lg mt-2 px-6 shadow-sm">
                 {/* Left: Logo */}
                 <div className="flex-1 flex justify-start">
