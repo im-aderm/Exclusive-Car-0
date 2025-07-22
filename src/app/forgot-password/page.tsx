@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 
 export default function ForgotPasswordPage() {
     return (
-        <div className="container mx-auto px-4 py-24 flex justify-center items-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 flex justify-center items-center">
             <Card className="w-full max-w-md">
                 <CardHeader>
                     <CardTitle>Forgot Password</CardTitle>

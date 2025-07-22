@@ -37,7 +37,7 @@ export function HeroSection() {
       </motion.div>
       
       <motion.div 
-        className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 pb-12 text-center sm:p-8"
+        className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 pb-8 text-center"
         initial="hidden"
         animate="visible"
         variants={{
