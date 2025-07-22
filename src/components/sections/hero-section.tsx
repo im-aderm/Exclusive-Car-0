@@ -59,7 +59,7 @@ export function HeroSection() {
             </motion.p>
         </div>
         <motion.div 
-            className="w-full md:w-[85%] lg:w-[95%] mx-4 sm:mx-0"
+            className="w-full max-w-6xl"
             variants={FADE_UP_ANIMATION_VARIANTS}
         >
           <CarSearchForm />
