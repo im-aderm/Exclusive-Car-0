@@ -35,7 +35,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
         <div className="w-full">
             <div className={cn(
                 "grid grid-cols-1 gap-4 items-end",
-                 isOneWay ? "md:grid-cols-5" : "md:grid-cols-6"
+                 isOneWay ? "md:grid-cols-[1fr_1fr_1fr_1fr_auto]" : "md:grid-cols-[1fr_1fr_1fr_1fr_1fr_auto]"
             )}>
                 <LocationAutocomplete onLocationSelect={setPickupLocation} placeholder="Pick-up Location" />
 
@@ -59,8 +59,8 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
                     </SelectContent>
                 </Select>
                 
-                <Button size="lg" className="w-full transition-transform hover:scale-105 md:bg-transparent md:hover:bg-transparent md:p-0 md:w-auto md:h-auto md:justify-center">
-                    <Search className="mr-2 h-4 w-4 md:mr-0 md:h-6 md:w-6 md:text-primary md:font-bold" />
+                <Button size="lg" className="w-full transition-transform hover:scale-105 md:w-auto md:bg-transparent md:hover:bg-transparent md:p-0">
+                    <Search className="mr-2 h-4 w-4 md:mr-0 md:h-6 md:w-6 text-primary font-bold" />
                     <span className="md:hidden">Find Cars</span>
                 </Button>
             </div>
