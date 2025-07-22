@@ -34,8 +34,8 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
     return (
         <div className="space-y-4">
             <div className={cn(
-                "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 items-end",
-                isOneWay && "lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]" // Custom grid for one-way on LG
+                "grid grid-cols-1 md:grid-cols-3 gap-4 items-end",
+                isOneWay ? "lg:grid-cols-5" : "lg:grid-cols-6"
             )}>
                 <LocationAutocomplete onLocationSelect={setPickupLocation} placeholder="Pick-up Location" />
 
@@ -61,10 +61,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
                     </Select>
                 </div>
                 
-                 <div className={cn(
-                    "md:col-span-3 lg:col-span-1",
-                    isOneWay && "md:col-span-1"
-                )}>
+                 <div className="md:col-span-3 lg:col-span-1">
                     <Button size="lg" className="w-full transition-transform hover:scale-105">
                         <Search className="mr-2 h-4 w-4" />
                         Find Cars
@@ -79,7 +76,7 @@ export function CarSearchForm() {
   return (
     <Card className="w-full mx-auto bg-card/80 backdrop-blur-md border shadow-2xl rounded-xl">
         <CardContent className="p-4 sm:p-6">
-            <Tabs defaultValue="round-trip">
+            <Tabs defaultValue="one-way">
                 <TabsList className="grid w-fit grid-cols-2">
                     <TabsTrigger value="round-trip">Round Trip</TabsTrigger>
                     <TabsTrigger value="one-way">One-Way</TabsTrigger>
@@ -95,3 +92,4 @@ export function CarSearchForm() {
     </Card>
   )
 }
+
