@@ -51,7 +51,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
                     <SelectTrigger className="transition-all focus:scale-[1.02] hover:scale-[1.01]">
                         <div className="flex items-center gap-2">
                         <Car className="h-4 w-4 text-muted-foreground" />
-                        <SelectValue placeholder="Car Type" />
+                        <SelectValue placeholder="Type" />
                         </div>
                     </SelectTrigger>
                     <SelectContent>
