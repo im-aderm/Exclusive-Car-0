@@ -148,7 +148,7 @@ export function Header() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               {/* Top Bar */}
               <div className={cn(
-                "h-10 flex items-center justify-end transition-all duration-300",
+                "h-10 hidden md:flex items-center justify-end transition-all duration-300",
                 isScrolled || isSpecialPage ? 'opacity-0 -translate-y-12' : 'opacity-100'
               )}>
                   <div className="bg-card/80 backdrop-blur-lg border rounded-lg px-4 h-full flex items-center">
@@ -194,7 +194,6 @@ export function Header() {
                             <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                             <span className="sr-only">Toggle theme</span>
                         </Button>
-                        <div className="md:hidden"><AuthNav /></div>
                     </div>
 
                     {/* Mobile: Hamburger Menu */}
