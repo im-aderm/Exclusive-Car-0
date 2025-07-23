@@ -1,10 +1,11 @@
+
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 
@@ -30,7 +31,7 @@ export function TestimonialsSection() {
     },
   ];
 
-  const autoplay = useRef(
+    const autoplay = useRef(
     Autoplay({ delay: 4000, stopOnInteraction: true, stopOnMouseEnter: true })
   );
 
@@ -43,6 +44,7 @@ export function TestimonialsSection() {
     emblaApi.on("select", onSelect);
     onSelect();
   }, [emblaApi]);
+
 
   return (
     <motion.section
@@ -60,8 +62,8 @@ export function TestimonialsSection() {
         </motion.p>
 
         <div className="relative">
-          <Carousel viewportRef={emblaRef} className="w-full max-w-xl mx-auto">
-            <CarouselContent>
+          <Carousel className="w-full max-w-xl mx-auto">
+            <CarouselContent ref={emblaRef}>
               {testimonials.map((t, idx) => (
                 <CarouselItem key={idx} className="px-4">
                   <motion.div

@@ -1,7 +1,7 @@
 "use client"
 
 import { AboutSection } from "@/components/sections/about-section";
-import { CompaniesSection } from "@/components/sections/companies-section";
+import { CompaniesSection }  from "@/components/sections/companies-section";
 import { CtaSection } from "@/components/sections/cta-section";
 import { FeaturedCarsSection } from "@/components/sections/featured-cars-section";
 import { FooterCtaSection } from "@/components/sections/footer-cta-section";

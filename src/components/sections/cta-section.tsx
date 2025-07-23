@@ -7,7 +7,7 @@ export function CtaSection() {
   return (
     <section 
         className="relative py-24 sm:py-32 bg-cover bg-center bg-fixed" 
-        style={{ backgroundImage: "url('https://drive.google.com/uc?export=view&id=1vWcibmldEkjIh9b9ZmYz9YPgkS2H4jOl')" }}
+        style={{ backgroundImage: "url('/images/cta-bg.jpg')" }}
         data-ai-hint="woman with shopping bags car"
     >
         <div className="absolute inset-0 bg-black/50" />
