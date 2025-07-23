@@ -46,7 +46,7 @@ export function AboutSection() {
             className="relative aspect-square rounded-2xl overflow-hidden shadow-lg"
           >
             <Image
-              src="https://placehold.co/800x800.png"
+              src="/images/about-section.jpg"
               alt="Luxury car with a two-tone design"
               fill
               className="object-cover"
