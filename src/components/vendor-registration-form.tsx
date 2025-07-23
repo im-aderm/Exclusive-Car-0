@@ -159,13 +159,13 @@ export function VendorRegistrationForm() {
                 {currentStep === 0 && (
                   <div className="space-y-4">
                     <FormField control={control} name="fullName" render={({ field }) => (
-                        <FormItem><Label className="text-white/70">Full Name</Label><Input {...field} placeholder="John Doe" icon={User} /></FormItem>
+                        <FormItem><Label className="text-white/70">Full Name</Label><CustomInput {...field} placeholder="John Doe" icon={User} /></FormItem>
                     )} />
                      <FormField control={control} name="email" render={({ field }) => (
-                        <FormItem><Label className="text-white/70">Email Address</Label><Input {...field} placeholder="you@example.com" type="email" icon={Mail} /></FormItem>
+                        <FormItem><Label className="text-white/70">Email Address</Label><CustomInput {...field} placeholder="you@example.com" type="email" icon={Mail} /></FormItem>
                     )} />
                      <FormField control={control} name="phone" render={({ field }) => (
-                        <FormItem><Label className="text-white/70">Phone Number</Label><Input {...field} placeholder="+1 234 567 890" type="tel" icon={Smartphone} /></FormItem>
+                        <FormItem><Label className="text-white/70">Phone Number</Label><CustomInput {...field} placeholder="+1 234 567 890" type="tel" icon={Smartphone} /></FormItem>
                     )} />
                     <FormField control={control} name="address" render={({ field }) => (
                         <FormItem>
@@ -179,16 +179,16 @@ export function VendorRegistrationForm() {
                  {currentStep === 1 && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                      <FormField control={control} name="carMake" render={({ field }) => (
-                        <FormItem><Label className="text-white/70">Car Make</Label><Input {...field} placeholder="e.g., Tesla" icon={Car} /></FormItem>
+                        <FormItem><Label className="text-white/70">Car Make</Label><CustomInput {...field} placeholder="e.g., Tesla" icon={Car} /></FormItem>
                     )} />
                      <FormField control={control} name="carModel" render={({ field }) => (
-                        <FormItem><Label className="text-white/70">Car Model</Label><Input {...field} placeholder="e.g., Model S" /></FormItem>
+                        <FormItem><Label className="text-white/70">Car Model</Label><CustomInput {...field} placeholder="e.g., Model S" /></FormItem>
                     )} />
                      <FormField control={control} name="carYear" render={({ field }) => (
-                        <FormItem><Label className="text-white/70">Year</Label><Input {...field} placeholder="e.g., 2023" type="number" icon={Calendar} /></FormItem>
+                        <FormItem><Label className="text-white/70">Year</Label><CustomInput {...field} placeholder="e.g., 2023" type="number" icon={Calendar} /></FormItem>
                     )} />
                      <FormField control={control} name="pricePerDay" render={({ field }) => (
-                        <FormItem><Label className="text-white/70">Price per Day ($)</Label><Input {...field} placeholder="e.g., 150" type="number" icon={DollarSign} /></FormItem>
+                        <FormItem><Label className="text-white/70">Price per Day ($)</Label><CustomInput {...field} placeholder="e.g., 150" type="number" icon={DollarSign} /></FormItem>
                     )} />
                     <div className="md:col-span-2">
                       <FormField control={control} name="pickupLocation" render={({ field }) => (
@@ -204,10 +204,10 @@ export function VendorRegistrationForm() {
                 {currentStep === 2 && (
                     <div className="space-y-4">
                          <FormField control={control} name="password" render={({ field }) => (
-                            <FormItem><Label className="text-white/70">Password</Label><Input {...field} placeholder="••••••••" type="password" icon={Lock} /></FormItem>
+                            <FormItem><Label className="text-white/70">Password</Label><CustomInput {...field} placeholder="••••••••" type="password" icon={Lock} /></FormItem>
                         )} />
                          <FormField control={control} name="confirmPassword" render={({ field }) => (
-                            <FormItem><Label className="text-white/70">Confirm Password</Label><Input {...field} placeholder="••••••••" type="password" icon={Lock} /></FormItem>
+                            <FormItem><Label className="text-white/70">Confirm Password</Label><CustomInput {...field} placeholder="••••••••" type="password" icon={Lock} /></FormItem>
                         )} />
                         <FormField control={control} name="terms" render={({ field }) => (
                             <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border border-white/20 p-4">

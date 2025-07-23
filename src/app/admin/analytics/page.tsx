@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { Calendar as CalendarIcon, DollarSign, Car, CreditCard } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -59,7 +59,7 @@ const chartConfig = {
     label: "Insurance",
     color: "hsl(var(--chart-5))",
   },
-} satisfies_unstable.ChartConfig
+} satisfies ChartConfig
 
 export default function AnalyticsPage() {
   const [date, setDate] = React.useState<DateRange | undefined>({

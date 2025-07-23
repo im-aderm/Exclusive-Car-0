@@ -3,7 +3,6 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AdminCarList } from "./admin-car-list";
-import { AdminBookingList } from "./admin-booking-list";
 
 export function AdminDashboard() {
   return (
