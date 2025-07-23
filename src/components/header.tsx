@@ -148,8 +148,8 @@ export function Header() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               {/* Top Bar */}
               <div className={cn(
-                "h-10 hidden md:flex items-center justify-end transition-all duration-300",
-                isScrolled || isSpecialPage ? 'opacity-0 -translate-y-12' : 'opacity-100'
+                "h-10",
+                isScrolled || isSpecialPage ? 'hidden' : 'md:flex items-center justify-end transition-all duration-300'
               )}>
                   <div className="bg-card/80 backdrop-blur-lg border rounded-lg px-4 h-full flex items-center">
                       <div className="flex items-center gap-4 text-sm font-medium">

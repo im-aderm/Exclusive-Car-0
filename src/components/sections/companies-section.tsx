@@ -76,7 +76,7 @@ export function CompaniesSection() {
             <motion.div
               key={logo.name}
               variants={itemVariants}
-              className="flex justify-center items-center p-6 bg-background/50 rounded-lg border border-border/50 text-destructive aspect-video hover:bg-background transition-colors"
+              className="flex justify-center items-center p-6 bg-background/50 rounded-lg border border-border/50 text-primary aspect-video hover:bg-background transition-colors"
             >
               {logo.component}
             </motion.div>
@@ -91,7 +91,7 @@ export function CompaniesSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
       >
           <Image 
-              src="https://placehold.co/1920x800.png"
+              src="https://drive.google.com/uc?export=view&id=1vPmlf4uXaifC83DvV-w31KEtR6QrPLs5"
               alt="A red sports car"
               fill
               className="object-cover"
