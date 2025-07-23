@@ -254,6 +254,7 @@ const CustomInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes
   <div className="relative">
     {Icon && <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/50" />}
     <Input ref={ref} {...props} className={`pl-10 bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:ring-primary/50 focus:border-primary/50 transition-all`} />
+    <FormMessage className="text-primary" />
   </div>
 ));
 CustomInput.displayName = "CustomInput";

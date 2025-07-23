@@ -29,7 +29,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const userDocRef = doc(db, 'users', user.uid);
         const unsubscribeProfile = onSnapshot(userDocRef, (doc) => {
           if (doc.exists()) {
-            setUserProfile(doc.data() as AppUser);
+            const data = doc.data() as AppUser;
+            setUserProfile({
+              ...data,
+              displayName: user.displayName || data.name,
+              photoURL: user.photoURL
+            });
           } else {
             // This case might happen if the user exists in Auth but not Firestore
             // You might want to create a profile here or handle it as an error
