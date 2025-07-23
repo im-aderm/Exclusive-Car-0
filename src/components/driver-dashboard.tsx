@@ -102,7 +102,7 @@ export function DriverDashboard() {
                 </TabsContent>
                 <TabsContent value="history" className="mt-4">
                     {renderJobTable(jobHistory)}
-                </Tabs-Content>
+                </TabsContent>
             </Tabs>
         </CardContent>
     </Card>
