@@ -10,11 +10,10 @@ export function Logo() {
     >
       <div className="p-2 rounded-lg">
         <Image
-          src="/images/logo2.png"  
+          src="/images/logo.png"
           alt="Logo"
-          width={200}
+          width={40}
           height={40}
-          className="h-[6.5vh] w-[20vw]"
         />
       </div>
     </Link>
