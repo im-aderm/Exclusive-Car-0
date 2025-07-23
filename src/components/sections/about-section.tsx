@@ -56,7 +56,7 @@ export function AboutSection() {
 
           <motion.div variants={itemVariants} className="space-y-6">
             <p className="text-xs font-semibold uppercase text-primary tracking-wider">
-              Welcome to AutoPilot
+              Welcome to Exclusiv Car
             </p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
               Freedom of Movement in a Busy World
@@ -85,7 +85,7 @@ export function AboutSection() {
               ))}
             </ul>
             <p className="text-muted-foreground">
-              AutoPilot is a premium carsharing service that makes every day more comfortable and exciting. 
+              Exclusiv Car is a premium carsharing service that makes every day more comfortable and exciting. 
               Book a car when you need it and pay only for the time you drive. No hidden fees.
             </p>
             <motion.div

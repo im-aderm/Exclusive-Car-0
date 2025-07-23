@@ -151,7 +151,7 @@ export function Header() {
                 "h-10",
                 isScrolled || isSpecialPage ? 'hidden' : 'md:flex items-center justify-end transition-all duration-300'
               )}>
-                  <div className="bg-card/80 backdrop-blur-lg border rounded-lg px-4 h-full flex items-center">
+                  <div className="bg-card/50 backdrop-blur-lg border rounded-lg px-4 h-full flex items-center">
                       <div className="flex items-center gap-4 text-sm font-medium">
                           <Link href="/vendor/register" className="hidden lg:block hover:text-primary transition-colors text-xs">
                               Register as a Vendor

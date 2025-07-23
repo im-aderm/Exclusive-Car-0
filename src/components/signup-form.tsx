@@ -71,7 +71,7 @@ export function SignupForm() {
 
       toast({
         title: "Account Created!",
-        description: "Welcome to AutoPilot.",
+        description: "Welcome to Exclusiv Car.",
       });
       router.push("/");
     } catch (error: any) {

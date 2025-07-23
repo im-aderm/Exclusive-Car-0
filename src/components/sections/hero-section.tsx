@@ -2,39 +2,78 @@
 "use client"
 
 import { CarSearchForm } from "@/components/car-search-form";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useState } from "react";
 
 const FADE_UP_ANIMATION_VARIANTS = {
   hidden: { opacity: 0, y: 10 },
   visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } },
 };
 
+const images = [
+  { src: "https://placehold.co/1920x1080.png", hint: "scenic road car" },
+  { src: "https://placehold.co/1920x1080.png", hint: "luxury sedan night" },
+  { src: "https://placehold.co/1920x1080.png", hint: "convertible coastline" },
+  { src: "https://placehold.co/1920x1080.png", hint: "suv mountain road" },
+  { src: "https://placehold.co/1920x1080.png", hint: "sports car city" },
+];
+
+const variants = {
+  enter: {
+    x: "100%",
+    opacity: 0,
+  },
+  center: {
+    zIndex: 1,
+    x: 0,
+    opacity: 1,
+  },
+  exit: {
+    zIndex: 0,
+    x: "-100%",
+    opacity: 0,
+  },
+};
+
 export function HeroSection() {
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 5000); // Change image every 5 seconds
+
+    return () => clearInterval(timer);
+  }, []);
   
   return (
-    <section ref={heroRef} className="relative h-screen w-full overflow-hidden">
-      <motion.div
-        className="absolute inset-0 z-0"
-        style={{ y: backgroundY }}
-      >
-        <Image
-          src="https://placehold.co/1920x1080.png"
-          alt="A luxury car driving on a scenic road"
-          data-ai-hint="scenic road car"
-          fill
-          className="object-cover saturate-150"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-      </motion.div>
+    <section className="relative h-screen w-full overflow-hidden">
+      <AnimatePresence initial={false} custom={index}>
+        <motion.div
+          key={index}
+          className="absolute inset-0 z-0"
+          variants={variants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{
+            x: { type: "spring", stiffness: 300, damping: 30 },
+            opacity: { duration: 0.5 }
+          }}
+        >
+          <Image
+            src={images[index].src}
+            alt="A luxury car driving on a scenic road"
+            data-ai-hint={images[index].hint}
+            fill
+            className="object-cover saturate-150"
+            priority={index === 0}
+          />
+        </motion.div>
+      </AnimatePresence>
+      
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-5" />
       
       <motion.div 
         className="relative z-10 flex h-full w-full flex-col items-center justify-end p-4 pb-8 text-center"

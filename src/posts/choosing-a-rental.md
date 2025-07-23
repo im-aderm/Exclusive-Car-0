@@ -17,4 +17,4 @@ All our cars have top safety ratings, but some features are especially useful fo
 *   Automatic emergency braking
 *   Blind-spot monitoring
 
-> No matter what you choose, booking with AutoPilot ensures you get a clean, safe, and reliable vehicle for your trip.
+> No matter what you choose, booking with Exclusiv Car ensures you get a clean, safe, and reliable vehicle for your trip.

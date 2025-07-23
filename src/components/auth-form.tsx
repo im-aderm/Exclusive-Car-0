@@ -72,7 +72,7 @@ export function AuthForm({ mode: initialMode = 'signin' }: { mode?: 'signin' | '
         createdAt: new Date(),
       });
 
-      toast({ title: "Account Created!", description: "Welcome to AutoPilot. Redirecting..." });
+      toast({ title: "Account Created!", description: "Welcome to Exclusiv Car. Redirecting..." });
       router.push("/");
     } catch (error: any) {
       toast({ variant: "destructive", title: "Signup Failed", description: error.message || "An unexpected error occurred." });

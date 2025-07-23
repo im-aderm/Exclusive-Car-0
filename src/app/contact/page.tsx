@@ -35,14 +35,14 @@ export default function ContactPage() {
                 <Mail className="h-6 w-6 text-primary" />
                 <div>
                   <h3 className="font-semibold">Email</h3>
-                  <p className="text-muted-foreground">support@autopilot.com</p>
+                  <p className="text-muted-foreground">support@Exclusiv Car.com</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <MapPin className="h-6 w-6 text-primary" />
                 <div>
                   <h3 className="font-semibold">Address</h3>
-                  <p className="text-muted-foreground">123 AutoPilot Drive, San Francisco, CA 94105</p>
+                  <p className="text-muted-foreground">123 Exclusiv Car Drive, San Francisco, CA 94105</p>
                 </div>
               </div>
             </CardContent>

@@ -67,9 +67,9 @@ export function Footer() {
                             <Phone className="h-4 w-4" />
                             <span>+1 (234) 567-890</span>
                         </a>
-                        <a href="mailto:support@autopilot.com" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                        <a href="mailto:support@ecr.com" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                             <Mail className="h-4 w-4" />
-                            <span>support@autopilot.com</span>
+                            <span>support@ecr.com</span>
                         </a>
                     </div>
                     <div className="flex space-x-4 mt-4">
@@ -80,7 +80,7 @@ export function Footer() {
                 </div>
                 </div>
                 <div className="mt-8 pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
-                <p>&copy; {new Date().getFullYear()} AutoPilot. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} Exclusiv Car. All rights reserved.</p>
                 </div>
             </div>
         </div>

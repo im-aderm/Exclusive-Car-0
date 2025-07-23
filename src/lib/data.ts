@@ -14,7 +14,7 @@ export const cars: Car[] = [
     pricePerDay: 150,
     location: 'San Francisco, CA',
     images: ['https://placehold.co/600x400.png', 'https://placehold.co/600x400.png', 'https://placehold.co/600x400.png'],
-    features: ['Autopilot', 'Premium Sound', 'All-Wheel Drive'],
+    features: ['Exclusiv Car', 'Premium Sound', 'All-Wheel Drive'],
     seats: 5,
     fuelType: 'Electric',
     isAvailable: true,

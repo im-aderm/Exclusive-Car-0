@@ -18,7 +18,7 @@ export function CtaSection() {
                         WATCH VIDEO
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                        Make Life Easier with AutoPilot
+                        Make Life Easier with Exclusiv Car
                     </h2>
                     <p className="text-white/80 mb-6">
                         Find out how our service works with this video.

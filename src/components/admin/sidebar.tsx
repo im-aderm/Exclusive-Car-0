@@ -85,7 +85,7 @@ export function Sidebar() {
       <Separator className="bg-sidebar-border" />
       <div className="p-4">
         <div className="p-4 rounded-lg bg-sidebar-accent/50 text-center">
-            <h4 className="font-semibold text-sidebar-accent-foreground">AutoPilot Pro</h4>
+            <h4 className="font-semibold text-sidebar-accent-foreground">Exclusiv Car Pro</h4>
             <p className="text-xs text-sidebar-foreground/70 mt-1">Upgrade to unlock advanced features.</p>
             <button className="mt-3 w-full text-sm py-2 px-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">Upgrade</button>
         </div>

@@ -30,7 +30,7 @@ export function BookingDetails({ booking }: { booking: Booking }) {
       name: booking.user?.name || 'Guest User',
     },
     customizations: {
-      title: 'AutoPilot Car Rental',
+      title: 'Exclusiv Car Rental',
       description: `Payment for booking ${booking.id}`,
       logo: 'https://www.logolynx.com/images/logolynx/22/2239ca38f5505fbfce7e55bbc0604386.jpeg',
     },

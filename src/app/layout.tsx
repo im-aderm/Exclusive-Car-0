@@ -8,7 +8,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/hooks/use-auth';
 
 export const metadata: Metadata = {
-  title: 'AutoPilot',
+  title: 'Exclusiv Car',
   description: 'A modern, user-friendly car rental platform.',
 };
 

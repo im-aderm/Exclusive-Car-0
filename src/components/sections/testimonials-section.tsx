@@ -15,7 +15,7 @@ export function TestimonialsSection() {
       name: "Sarah J.",
       avatar: "https://placehold.co/40x40.png",
       hint: "woman portrait",
-      text: "The booking process was seamless and the car was immaculate. AutoPilot is my new go-to for car rentals!",
+      text: "The booking process was seamless and the car was immaculate. Exclusiv Car is my new go-to for car rentals!",
     },
     {
       name: "Mike L.",

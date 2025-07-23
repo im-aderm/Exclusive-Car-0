@@ -33,7 +33,7 @@ export default function FaqPage() {
           Frequently Asked Questions
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Find answers to common questions about renting with AutoPilot.
+          Find answers to common questions about renting with Exclusiv Car.
         </p>
       </header>
 
