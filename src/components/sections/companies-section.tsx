@@ -14,11 +14,11 @@ export function CompaniesSection() {
   return (
     <section
       className="relative bg-cover bg-center bg-fixed"
-      style={{ backgroundImage: "url('/images/companies-section.png')" }}
+      style={{ backgroundImage: "url('/images/companies-bg.png')" }}
       data-ai-hint="woman with shopping bags car"
     >
       <div className="sticky top-0 h-[60vh] "> {/* change to half screen height */}
-        <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-secondary/ via-secondary/ to-transparent" />
         <div className="absolute top-0 w-full h-1/3">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center py-24 sm:py-32">
             <motion.div

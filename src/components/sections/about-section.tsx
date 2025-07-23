@@ -46,7 +46,7 @@ export function AboutSection() {
             className="relative aspect-square rounded-2xl overflow-hidden shadow-lg"
           >
             <Image
-              src="/images/about-section.jpg"
+              src="https://drive.google.com/uc?export=view&id=1QmOPHA6ZDwzfRX5rg9TOxPFDqsaEG-0x"
               alt="Luxury car with a two-tone design"
               fill
               className="object-cover"

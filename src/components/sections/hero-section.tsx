@@ -11,11 +11,12 @@ const FADE_UP_ANIMATION_VARIANTS = {
 };
 
 const images = [
-  { src: "/images/hero-slides/slide-1.jpg", hint: "scenic road car" },
-  { src: "/images/hero-slides/slide-2.jpg", hint: "luxury sedan night" },
-  { src: "/images/hero-slides/slide-3.jpg", hint: "convertible coastline" },
-  { src: "/images/hero-slides/slide-4.jpg", hint: "suv mountain road" },
-  { src: "/images/hero-slides/slide-5.jpg", hint: "sports car city" },
+  { src: "https://drive.google.com/uc?export=view&id=1Fr74JJ5thLLYt0kdRx7dTRi1eGklGUgs", hint: "scenic road car" },
+  { src: "https://drive.google.com/uc?export=view&id=1gheuAn4sy-sx87AENYY0KMf0u-GKrTNp", hint: "luxury sedan night" },
+  { src: "https://drive.google.com/uc?export=view&id=1nwe2zj7MXYifLXBcebEZ5RN3h_Qkk0QI", hint: "convertible coastline" },
+  { src: "https://drive.google.com/uc?export=view&id=1rna0vSEh6zQddb-9sw_3TEnlHexWumR_", hint: "suv mountain road" },
+  { src: "https://drive.google.com/uc?export=view&id=1sOG8LKstG_6PeWvyC9Wkc2WVK1NtehCb", hint: "sports car city" },
+  { src: "https://drive.google.com/uc?export=view&id=1yaWrIW61TCWPhbPCAIv7-qvFMrK2dcX-", hint: "sports car city" },
 ];
 
 const variants = {
@@ -59,8 +60,7 @@ export function HeroSection() {
       </AnimatePresence>
 
       {/* Soft black gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/10 z-10" />
-
+      <div className="absolute top-0 left-0 right-0 h-2/3 bg-gradient-to-b from-background via-background/ to-background/ z-10" />
       {/* Content */}
       <motion.div
         className="relative z-20 flex h-full w-full flex-col items-center justify-end p-4 pb-8 text-center"

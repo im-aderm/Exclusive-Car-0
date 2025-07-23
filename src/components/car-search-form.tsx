@@ -70,7 +70,7 @@ const TripForm = ({ isOneWay }: { isOneWay?: boolean }) => {
 
 export function CarSearchForm() {
   return (
-    <Card className="w-full mx-auto bg-card/80 backdrop-blur-md border shadow-2xl rounded-xl">
+    <Card className="w-full mx-auto bg-card/30 backdrop-blur-md border shadow-2xl rounded-xl">
         <CardContent className="p-4 sm:p-6">
             <Tabs defaultValue="one-way" className="space-y-4">
                 <TabsList className="grid w-fit grid-cols-2">
