@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo() {
   return (
     <Link
       href="/"
-      className={cn("flex items-center gap-2 mr-6 hover:opacity-80 transition-opacity", className)}
+      className="flex items-center gap-2 mr-6 hover:opacity-80 transition-opacity"
     >
       <div className="p-2 rounded-lg">
         <Image
