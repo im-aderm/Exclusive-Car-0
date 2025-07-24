@@ -6,6 +6,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/hooks/use-auth';
+import { Chatbot } from '@/components/chatbot';
 
 export const metadata: Metadata = {
   title: 'Exclusiv Car',
@@ -40,6 +41,7 @@ export default function RootLayout({
                     </main>
                     <Footer />
                 </div>
+                <Chatbot />
                 <Toaster />
             </ThemeProvider>
         </AuthProvider>
