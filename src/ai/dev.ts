@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/analyze-booking-request.ts';
 import '@/ai/flows/payment-flow.ts';
+import '@/ai/flows/whatsapp-booking-agent.ts';
